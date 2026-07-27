@@ -1,5 +1,3 @@
-export const MARKETING_PROJECT_DEMO_VIDEO_SRC = "/videos/interview.mp4";
-
 export const MARKETING_TEXT = {
   heroTitle: "MockPilot",
   heroSubtitle:
