@@ -1,131 +1,42 @@
 <div align="center">
 
-**码上面试平台** - 基于大语言模型的简历分析、模拟面试服务
+**码上面试平台（MockPilot）** — 基于大语言模型的简历分析与模拟面试平台前端
 
-[![Java](https://img.shields.io/badge/Java-17-orange?logo=openjdk)](https://openjdk.org/)
-[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.4.4-green?logo=springboot)](https://spring.io/projects/spring-boot)
-[![MySQL](https://img.shields.io/badge/MySQL-8.0-blue?logo=mysql)](https://www.mysql.com/)
-[![MongoDB](https://img.shields.io/badge/MongoDB-6.x-green?logo=mongodb)](https://www.mongodb.com/)
-[![Redis](https://img.shields.io/badge/Redis-Redisson-red?logo=redis)](https://redis.io/)
+[![React](https://img.shields.io/badge/React-19.2-61dafb?logo=react&logoColor=white)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Vite](https://img.shields.io/badge/Vite-7.3-646cff?logo=vite&logoColor=white)](https://vitejs.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-3.4-38bdf8?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Vitest](https://img.shields.io/badge/Vitest-4.0-6e9f18?logo=vitest&logoColor=white)](https://vitest.dev/)
 
 </div>
 
-![项目概览](docs/assets/首页登陆.png)
+本项目是「码上面试平台」的 Web 前端应用，基于 React 19 + TypeScript + Vite 构建，搭配 Tailwind CSS 与 shadcn/ui 组件体系，提供简历智能解析、模拟面试、AI 对话、实时语音转写与长文本语音合成等完整交互体验。前端通过 HTTP、SSE、WebSocket 多链路与后端服务协作，覆盖从简历上传、面试主流程到结果复盘的端到端用户旅程。
 
-这是一个基于 Spring Boot 3 + Java 17 + Spring AI + MySQL + MongoDB + Redis 构建的 AI 智能助手后端项目，聚焦 AI 对话、智能体会话、模拟面试、实时语音转写和长文本语音合成等场景。项目采用模块化单体架构，支持 HTTP、SSE、WebSocket 多链路交互，兼顾业务完整性、工程规范性和开箱即用性。
-
-演示视频：[Bilibili 项目展示](https://www.bilibili.com/video/BV1ccR9B9EEm/?share_source=copy_web&vd_source=2147a1677cc5a940112d07c6f03c4bc9)
-
-前端仓库链接：https://github.com/lishuangqiang/AI-Meeting-Frontend
-
-后端仓库链接：https://github.com/lishuangqiang/AI-Meeting/tree/main
-
-## 在哪购买？
-
-本项目承诺完整功能免费开源，也不会做所谓的 Pro 版或“付费解锁核心功能”之类的设计。
-
-如果你想学习这个项目，或者希望把它作为个人项目经历 / 毕设选题，我也整理了一套相对细致的教程：从基础设施搭建、核心业务实现，到最后如何在面试中讲清楚思路与亮点，尽量把容易卡住的地方讲透。
-
-本项目承诺完全免费，文档+代码全部开源。这是我和我的另一位朋友：程序员海豚一起搞得一个项目。在这里也感谢他的贡献，我和他都来自双非，非常清楚兄弟们一路走来的不容易。所以全部开源，全部开源。这是我们给兄弟们带来的一份小礼物
-
-如果需要领取文档，请添加我的微信：JavaAndGo8888，又或者是我朋友的微信：hqy2004hw 领取对应的飞书文档
-
-## 系统架构：
-
-![系统架构图](docs copy/assets/项目架构图.svg)
+- 后端仓库：https://github.com/Ember452/MockPilot-mian
 
 ## 功能特性
 
 ### 模拟面试模块
 
-- **简历驱动出题**：上传 PDF 简历后，由「简历评分面试官」智能体解析简历并生成结构化面试题、简历评分与参考建议，题目与候选人经历深度关联。
-- **多 Agent 协同评估**：内置 5 个星云工作流智能体（出题官、提问官、评分官、追问官、表情分析面试官），答题后由评分官同步返回分数与反馈，LiteFlow 规则链驱动追问裁决，模拟真实多轮深挖场景。
-- **分布式 Single-flight**：同一次答题请求（评分/追问/抽题/神态分析）在多实例部署下只执行一次 AI 调用，支持结果回放、心跳保活、失败分类与超时接管，避免重复扣费。
-- **长会话状态治理**：基于 MongoDB 热冷分层快照 + Redis 懒加载构建可恢复运行态体系，支持中断恢复、CAS 并发保护与异步补偿，解决长时间面试中途断线的状态丢失问题。
-- **问答回放与雷达图**：面试结束后生成结构化面试记录，包含逐题回放（问题 → 回答 → 分数 → 反馈）、多维雷达图评分和 AI 综合建议。
-- **神态分析**：支持上传摄像头截图，由表情识别智能体评估候选人仪态表现并纳入总分。
-- **面试记录管理**：分页查询历史面试记录，支持按会话查看完整报告与评分详情。
+模拟面试是本平台的核心链路。用户上传 PDF 简历后，前端通过 react-pdf 完成简历原貌预览，并调用后端智能体完成简历解析与结构化出题；面试主流程集成摄像头预览、麦克风采集与草稿板作答，支持实时语音转写把作答过程文字化，并把面试官提问、追问、神态分析等环节串联为多轮深挖会话。面试结束后生成结构化报告，包含逐题回放、多维雷达图评分与 AI 综合建议，可在报告详情页查看完整问答记录与反馈。
 
 ### AI 对话模块
 
-- **多模型统一接入**：基于 Spring AI 封装 `UniversalAiChatHandler`，通过 OpenAI 兼容协议统一接入 DeepSeek、星火、豆包等模型，运行时可切换。
-- **SSE 流式响应**：基于 WebFlux Flux + SSE 实现打字机式流式输出，支持 DeepSeek `reasoning_content` 思维链展示。
-- **会话管理**：支持创建、分页查询、结束、删除对话，消息持久化至 MongoDB，支持历史消息回溯。
+对话页面基于 SSE 流式订阅实现打字机式输出，支持思维链（reasoning_content）折叠展示、知识库面板联动与消息历史回溯。会话运行态由 Redux Toolkit 管理，消息持久化由后端完成，前端负责会话列表、历史加载与切换的交互编排。模型选择器支持在运行时切换 DeepSeek、星火、豆包等模型。
 
-### 智能体（Agent）模块
+### 智能体与模型管理
 
-- **智能体配置管理**：支持运行时创建、更新、启停智能体配置（API Key / Secret / FlowId / 系统提示词等），按需绑定不同星云工作流。
-- **Agent SSE 对话**：智能体对话走星辰大模型工作流接口，支持上下文多轮记忆与流式输出。
-- **文件上传**：支持为智能体会话上传附件，由 `FileUploadUtil` 统一处理文件类型校验与持久化。
+首页与对话页内置模型选择器，基于 TanStack React Query 拉取模型列表并缓存，支持为不同会话绑定不同模型；智能体会话支持文件附件上传，通过统一的请求封装处理鉴权注入与错误重试。
 
 ### 语音媒体模块
 
-- **实时语音转写（ASR）**：基于 WebSocket + 讯飞大模型 AST 实现端到端实时语音识别，支持分段增量去重（TreeMap + seg_id/pgs 重叠比对）、`committedText / liveText / displayText` 三级文本渲染，解决重复文本与前缀误删问题。
-- **长文本语音合成（TTS）**：集成讯飞长文本 TTS 异步接口，支持创建合成任务、轮询状态、同步等待三种模式，可配置音色、语速、音量与音频编码格式。
-- **WebSocket 通信管理**：基于 JSR 356 `@ServerEndpoint` 实现会话级 WebSocket 连接，支持心跳保活、鉴权校验、二进制音频帧接收与服务端主动推送。
+前端实现了两路语音能力：实时语音转写（ASR）基于 WebSocket 与后端讯飞大模型 AST 对接，通过分段增量去重渲染 committedText / liveText / displayText 三级文本，解决重复文本与前缀误删问题；长文本语音合成（TTS）由前端发起任务并缓存音频元素，支持播放编排与缓存复用，避免重复请求。麦克风采集封装为 PCM 流与录音控制两层 hook，便于在面试与草稿板场景复用。
 
-### 用户与权限模块
+### 鉴权与布局
 
-- **Sa-Token 认证**：基于 Sa-Token 实现登录 / 注册 / 登出，Token 持久化至 Redis 支持多实例共享登录态。
-- **角色权限控制**：支持管理员角色分配，管理员接口通过 `@SaCheckRole` 注解鉴权。
-- **WebSocket 鉴权**：WebSocket 连接建立时通过 Token 参数校验用户身份，支持多参数名兼容（token / Authorization / access_token）。
-
-## 简历写法
-
-1. 负责 AI 面试答题主链路设计，串联评分/追问 Agent 协同工作，基于 EnumMap 状态机 + LiteFlow 规则链 实现追问裁决与流程推进；设计题级分布式锁 + 幂等防重 + 答题轮次异步补偿机制，保障答题闭环的数据一致性。
-2. 主导 AI 面试长会话状态治理与恢复架构升级，基于 Mongo Snapshot + Redis 懒加载 构建可恢复运行态体系，并引入热冷分层、CAS 并发保护与恢复幂等补偿，解决 Redis 异常导致的会话中断与状态丢失问题。
-3. 设计并实现面试 AI 分布式 Single-flight框架，基于 Redis Lua、状态机与 Fencing Token 实现多实例场景下同请求跨节点去重、结果回放、失败分类和超时接管；已接入评分、追问、抽题、神态分析等链路，并结合 心跳机制 和本地降级机制提升 AI 调用稳定性与成本控制能力。
-4. 设计并优化基于 WebSocket + Xunfei AST 的实时 ASR 链路，实现分段增量去重，解决重复文本等问题，借鉴 NIO Buffer 的异步缓冲思想设计会话级 TranscriptionSessionContext，实现音频接收与下游推流解耦，并基于 TreeMap + seg_id/pgs/rg/bg/ed 完成分段增量去重与有序重建，解决重复文本、前缀误删和结果抖动问题
-5. 设计并推动面向 AI Coding 的 Skill 业务知识体系，将分散、过时、不可持续维护的传统文档升级为可被 Code Agent 直接消费的模块化业务知识单元，解决复杂业务开发中的知识断层与隐性规则丢失问题。
-
-## 在哪购买？
-
-本项目承诺完整功能免费开源，也不会做所谓的 Pro 版或“付费解锁核心功能”之类的设计。
-
-如果你想学习这个项目，或者希望把它作为个人项目经历 / 毕设选题，我也整理了一套相对细致的教程：从基础设施搭建、核心业务实现，到最后如何在面试中讲清楚思路与亮点，尽量把容易卡住的地方讲透。
-
-如果你确实需要更系统的辅导，更详细的文档解释，可以前往抖音/小红书搜索程序员牛肉，在我的店铺中购买对应飞书文档：[程序员牛肉](https://www.douyin.com/user/MS4wLjABAAAAG4zpgPNSg8tiB7XtU3mvebi8lET_jPtYcii6rUB5REKBlOnTK74-vRG6c54OcPTL?from_tab_name=main)。
-
-## 文档展示
-
-![文档首页截图](docs/assets/文档首页截图.png)
-![文档部分截图](docs/assets/文档截图.png)
-![文档部分截图](docs/assets/文档截图2.png)
+登录态由后端 Sa-Token 下发，前端通过 auth token 管理模块统一持久化与请求注入，并以路由守卫包裹受保护页面。应用主布局采用侧边栏 + 内容区结构，侧边栏集成了会话历史、面试记录列表、用户菜单与搜索，支持主题切换与响应式适配；营销首页与首页主视觉配合 Framer Motion 动画与鼠标特效，提升首屏观感。
 
 ## 技术栈
-
-### 后端技术
-
-| 技术             | 版本     | 说明                                           |
-| ---------------- | -------- | ---------------------------------------------- |
-| Java             | 17       | 开发语言                                       |
-| Spring Boot      | 3.4.4    | 应用框架                                       |
-| Spring AI        | 1.0.0    | AI 集成框架，统一多模型接入（DeepSeek / 星辰） |
-| MyBatis-Plus     | 3.5.9    | ORM 持久层框架                                 |
-| MySQL            | 8.0      | 关系型数据库                                   |
-| MongoDB          | 6.x      | 文档数据库，存储运行态快照与对话消息           |
-| Redis + Redisson | 3.27.2   | 分布式锁、布隆过滤器、限流、缓存、Stream 消息  |
-| Sa-Token         | 1.39.0   | 权限认证框架，集成 Redis 共享登录态            |
-| Resilience4j     | 2.2.0    | 熔断、限流、重试、舱壁隔离                     |
-| LiteFlow         | 2.15.3.2 | 规则引擎，驱动追问裁决等业务规则链             |
-| 讯飞 WebSDK      | 3.0.2    | 语音转写（IAT）、OCR、表情识别、大模型 AST     |
-| OkHttp           | 4.9.3    | HTTP / WebSocket 客户端                        |
-| WebSocket / SSE  | -        | 实时 ASR 双向通信、AI 流式响应                 |
-| Maven            | 3.6.3+   | 构建工具                                       |
-
-1.为什么要用Redis和Mongodb？
-
-- Redis 用于存储会话状态、分布式锁、缓存等，提供高并发、低延迟的访问。
-- MongoDB 用于存储运行态快照、对话消息等，支持文档存储、查询与聚合。
-
-### 运维与部署
-
-| 技术           | 说明                                             |
-| -------------- | ------------------------------------------------ |
-| Docker Compose | 容器化一键部署（MySQL + MongoDB + Redis + 应用） |
-| GitHub Actions | CI 流水线，自动执行单元测试与构建                |
-
-### 前端技术
 
 | 技术                 | 版本  | 说明                                    |
 | -------------------- | ----- | --------------------------------------- |
@@ -147,57 +58,67 @@
 | Vitest               | 4.0   | 单元测试框架                            |
 | Radix UI             | —     | 无障碍原语组件（shadcn/ui 基础）        |
 
-## 测试与 CI
+## 项目结构
 
-统一校验入口：
-
-```bash
-./mvnw -B -ntp clean verify
+```
+src/
+├── app/            # 应用 Providers、路由配置
+├── assets/         # 静态图片资源
+├── components/     # 组件库
+│   ├── ui/         # shadcn/ui 基础组件
+│   ├── layout/     # 侧边栏、主题切换等布局组件
+│   ├── auth/       # 鉴权表单、守卫、营销面板
+│   ├── chat/       # 聊天室、消息气泡、输入组合器
+│   ├── home/       # 首页主视觉、快捷操作、模型选择
+│   ├── interview/  # 面试简历、介绍页、报告、草稿板
+│   ├── audio/      # 麦克风控制
+│   ├── camera/     # 摄像头预览
+│   └── feedback/   # 错误提示
+├── config/         # 运行时环境变量读取
+├── hooks/          # 业务 hooks（音频/鉴权/聊天/面试/布局等）
+├── layouts/        # 应用主布局
+├── lib/            # 请求封装、工具函数、错误处理
+├── pages/          # 页面级组件（auth/chat/interview/marketing/questionbank）
+├── services/       # 后端 API 服务封装
+├── store/          # Redux Store 与状态切片
+└── types/          # 业务领域类型定义
 ```
 
-当前 CI 覆盖：
+## 快速开始
 
-- Maven 构建与测试
-- JDK 17 基线校验
-- 仓库元数据与文档格式检查
+环境要求：Node.js >= 20、npm >= 10。
 
-工作流文件见 [`.github/workflows/backend-ci.yml`](.github/workflows/backend-ci.yml)。
+```bash
+# 安装依赖
+npm install
 
-## 效果展示
+# 启动开发服务器
+npm run dev
 
-### 简历与面试
+# 生产构建
+npm run build
 
-首页登录：
+# 预览构建产物
+npm run preview
+```
 
-![首页登录](docs/assets/首页登陆.png)
+## 测试与代码规范
 
-上传简历：
+统一校验入口（ESLint + 类型检查 + 单元测试）：
 
-![上传简历](docs/assets/上传简历.png)
+```bash
+npm run check
+```
 
-在线解析并出题：
+也可单独执行：
 
-![在线解析并出题](docs/assets/在线解析并出题.png)
+```bash
+npm run lint        # ESLint 代码规范检查
+npm run typecheck   # TypeScript 类型检查
+npm run test:ci     # Vitest 单元测试（单次运行）
+```
 
-面试入口：
-
-![面试入口](docs/assets/面试入口.png)
-
-提问环节：
-
-![提问环节](docs/assets/提问环节.png)
-
-追问环节：
-
-![追问环节](docs/assets/追问环节.png)
-
-结果复盘：
-
-![结果复盘](docs/assets/结果复盘.png)
-
-面试结果分析：
-
-![面试结果分析](docs/assets/面试结果分析.png)
+CI 流水线由 GitHub Actions 驱动，工作流配置见 [`.github/workflows/ci.yml`](.github/workflows/ci.yml)。提交规范遵循 commitlint conventional commits，提交前通过 Husky 触发 lint-staged 自动修复。
 
 ## 开源协作
 
@@ -205,7 +126,9 @@
 - 贡献指南：[CONTRIBUTING.md](CONTRIBUTING.md)
 - 行为准则：[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
 - 安全说明：[SECURITY.md](SECURITY.md)
+- 变更日志：[CHANGELOG.md](CHANGELOG.md)
 
-## 发布说明
+## 相关仓库
 
-当前仓库仍保留开发期配置结构，真实密钥脱敏和最终公开发布前的安全清理将在后续阶段单独处理。本仓库本轮重点是把架构边界、运行链路、文档门面和开源协作面收敛到展示级标准。
+- 前端（本仓库）：https://github.com/Ember452/MockPilot-Frontend
+- 后端：https://github.com/Ember452/MockPilot-mian
