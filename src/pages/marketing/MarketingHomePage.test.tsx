@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { Provider } from "react-redux";
 import { configureStore } from "@reduxjs/toolkit";
 import type { ReactNode } from "react";
@@ -87,7 +87,10 @@ describe("MarketingHomePage", () => {
     renderPage(true);
 
     fireEvent.click(screen.getAllByRole("button", { name: "立即体验" })[0]);
-    vi.advanceTimersByTime(1000);
+    // HeroInterviewDemo 的对话定时器也会被推进，需 act 包裹
+    act(() => {
+      vi.advanceTimersByTime(1000);
+    });
 
     expect(navigateMock).toHaveBeenCalledWith(ROUTES.interviewIntro);
   });
@@ -96,7 +99,9 @@ describe("MarketingHomePage", () => {
     renderPage(false);
 
     fireEvent.click(screen.getAllByRole("button", { name: "立即体验" })[0]);
-    vi.advanceTimersByTime(1000);
+    act(() => {
+      vi.advanceTimersByTime(1000);
+    });
 
     expect(navigateMock).toHaveBeenCalledWith(ROUTES.auth, {
       state: {
@@ -105,5 +110,14 @@ describe("MarketingHomePage", () => {
         },
       },
     });
+  });
+
+  it("renders the hero interview demo window", () => {
+    renderPage(false);
+
+    expect(
+      screen.getByText("Java 高级开发工程师模拟面试室"),
+    ).toBeTruthy();
+    expect(screen.getByText("面试进行中")).toBeTruthy();
   });
 });

@@ -2,32 +2,46 @@ import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   ArrowRight,
+  AudioLines,
   BarChart3,
   BookOpen,
   Bot,
+  Boxes,
   BrainCircuit,
   CheckCircle2,
   ChevronDown,
   ClipboardList,
+  Code2,
+  Database,
   ExternalLink,
   FileText,
   Github,
   GraduationCap,
+  KeyRound,
   LayoutGrid,
   ListOrdered,
   MessageCircle,
+  MessageSquare,
+  Mic,
   Plane,
   ScanEye,
   Scale,
   Search,
+  SearchCheck,
+  Settings2,
   Sparkles,
   Target,
+  TrendingUp,
+  Video,
+  Workflow,
+  Zap,
   type LucideIcon,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import LaunchButton from "@/components/ui/LaunchButton";
 import MouseEffects from "@/components/ui/MouseEffects";
 import ScrollReveal from "@/components/ui/ScrollReveal";
+import HeroInterviewDemo from "@/components/marketing/HeroInterviewDemo";
 import { APP_BRAND_NAME } from "@/lib/branding";
 import { ROUTES } from "@/lib/constants";
 import { useAppSelector } from "@/store/hooks";
@@ -35,8 +49,11 @@ import {
   MARKETING_AGENTS,
   MARKETING_DEMEANOR,
   MARKETING_FEATURES,
+  MARKETING_FINAL_CTA,
   MARKETING_FOOTER,
+  MARKETING_MODULES,
   MARKETING_OUTCOMES,
+  MARKETING_TECH,
   MARKETING_TEXT,
   MARKETING_WORKFLOW,
 } from "@/pages/marketing/marketingHome.constants";
@@ -46,6 +63,27 @@ const FEATURE_ICON_MAP: Record<string, LucideIcon> = {
   brain: BrainCircuit,
   resume: FileText,
   report: BarChart3,
+  mic: Mic,
+  bookOpen: BookOpen,
+  trendingUp: TrendingUp,
+  keyRound: KeyRound,
+};
+
+const MODULE_ICON_MAP: Record<string, LucideIcon> = {
+  video: Video,
+  bookOpen: BookOpen,
+  graduationCap: GraduationCap,
+  messageSquare: MessageSquare,
+  settings: Settings2,
+};
+
+const TECH_ICON_MAP: Record<string, LucideIcon> = {
+  workflow: Workflow,
+  searchCheck: SearchCheck,
+  database: Database,
+  zap: Zap,
+  audioLines: AudioLines,
+  boxes: Boxes,
 };
 
 const AGENT_ICON_MAP: Record<string, LucideIcon> = {
@@ -58,8 +96,10 @@ const AGENT_ICON_MAP: Record<string, LucideIcon> = {
 
 const NAV_ICON_MAP: Record<string, LucideIcon> = {
   layoutGrid: LayoutGrid,
+  sparkles: Sparkles,
   bot: Bot,
   listOrdered: ListOrdered,
+  code: Code2,
   bookOpen: BookOpen,
   graduationCap: GraduationCap,
 };
@@ -135,7 +175,7 @@ export default function MarketingHomePage() {
 
         <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-6 md:px-8">
           {/* Left: Logo with glow */}
-          <div className="group flex items-center gap-3">
+          <div className="group flex shrink-0 items-center gap-3">
             <div className="relative">
               <img
                 src="/mockpilot-mark.png"
@@ -145,24 +185,25 @@ export default function MarketingHomePage() {
               <div className="absolute inset-0 rounded-full bg-[#3996AE]/20 opacity-0 blur-md transition-opacity group-hover:opacity-100" />
             </div>
             <span
-              className="bg-gradient-to-r from-[#5BB8D0] to-[#3996AE] bg-clip-text text-lg font-bold tracking-tight text-transparent"
+              className="whitespace-nowrap bg-gradient-to-r from-[#5BB8D0] to-[#3996AE] bg-clip-text text-lg font-bold tracking-tight text-transparent"
               style={{ filter: "drop-shadow(0 0 6px rgba(91,184,208,0.2))" }}
             >
               {APP_BRAND_NAME}
             </span>
           </div>
 
-          {/* Center: Nav links (hidden on mobile) */}
-          <nav className="hidden items-center gap-1 md:flex">
+          {/* Center: Nav links (hidden on mobile/tablet) */}
+          <nav className="hidden items-center gap-0.5 lg:flex">
             {MARKETING_TEXT.navLinks.map((link) => {
               const Icon = NAV_ICON_MAP[link.icon] ?? null;
               return (
                 <button
                   key={link.href}
                   onClick={() => scrollTo(link.href)}
-                  className="relative inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm text-[#B0B0B0] transition-all hover:bg-white/[0.04] hover:text-white"
+                  className="relative inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-2 text-sm text-[#B0B0B0] transition-all hover:bg-white/[0.04] hover:text-white"
                 >
-                  {Icon && <Icon className="h-3.5 w-3.5 opacity-60" />}
+                  {/* 窄屏隐藏图标，保证导航项单行放得下 */}
+                  {Icon && <Icon className="hidden h-3.5 w-3.5 opacity-60 xl:block" />}
                   {link.label}
                 </button>
               );
@@ -180,7 +221,7 @@ export default function MarketingHomePage() {
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm text-[#B0B0B0] transition-all hover:bg-white/[0.04] hover:text-[#5BB8D0]"
+                  className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-2 text-sm text-[#B0B0B0] transition-all hover:bg-white/[0.04] hover:text-[#5BB8D0]"
                 >
                   {Icon && <Icon className="h-3.5 w-3.5 opacity-60" />}
                   {link.label}
@@ -191,7 +232,7 @@ export default function MarketingHomePage() {
           </nav>
 
           {/* Right: CTA 纸飞机起飞按钮 */}
-          <div className="relative">
+          <div className="relative shrink-0">
             <LaunchButton
               label={MARKETING_TEXT.startNow}
               onClick={handleStartNow}
@@ -213,50 +254,102 @@ export default function MarketingHomePage() {
           aria-hidden="true"
         />
 
-        <div className="relative z-10 mx-auto w-full max-w-3xl text-center">
-          {/* Badge */}
-          <div className="hero-fade-up hero-fade-up-1 mb-6 inline-flex items-center gap-2 rounded-full border border-[#3996AE]/20 bg-[#3996AE]/10 px-4 py-1.5 text-xs font-medium text-[#5BB8D0]">
-            <Sparkles className="h-3.5 w-3.5" />
-            AI 面试评估工具
-          </div>
+        <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-10">
+          {/* Left: copy */}
+          <div className="text-center lg:text-left">
+            {/* Badge */}
+            <div className="hero-fade-up hero-fade-up-1 mb-6 inline-flex items-center gap-2 rounded-full border border-[#3996AE]/20 bg-[#3996AE]/10 px-4 py-1.5 text-xs font-medium text-[#5BB8D0]">
+              <Sparkles className="h-3.5 w-3.5" />
+              AI 面试评估工具
+            </div>
 
-          {/* Title */}
-          <h1
-            className="hero-fade-up hero-fade-up-2 bg-gradient-to-r from-[#5BB8D0] to-[#3996AE] bg-clip-text text-5xl font-bold leading-tight tracking-tight text-transparent md:text-7xl lg:text-8xl"
-            style={{
-              filter: "drop-shadow(0 0 20px rgba(96, 165, 250, 0.3))",
-            }}
-          >
-            {MARKETING_TEXT.heroTitle}
-          </h1>
-
-          {/* Subtitle */}
-          <p className="hero-fade-up hero-fade-up-3 mx-auto mt-6 max-w-xl text-lg leading-relaxed text-[#94A3B8] md:text-xl">
-            {MARKETING_TEXT.heroSubtitle}
-          </p>
-
-          {/* Dual CTA buttons */}
-          <div className="hero-fade-up hero-fade-up-4 mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <LaunchButton
-              label={MARKETING_TEXT.primaryCta}
-              onClick={handleStartNow}
-              icon={<Plane className="h-5 w-5" />}
-              size="md"
-            />
-            <Button
-              variant="outline"
-              className="btn-glass btn-glass--dark group h-12 rounded-full px-8 text-base"
-              onClick={() => scrollTo("#features")}
+            {/* Title */}
+            <h1
+              className="hero-fade-up hero-fade-up-2 bg-gradient-to-r from-[#5BB8D0] to-[#3996AE] bg-clip-text text-5xl font-bold leading-tight tracking-tight text-transparent md:text-6xl lg:text-7xl"
+              style={{
+                filter: "drop-shadow(0 0 20px rgba(96, 165, 250, 0.3))",
+              }}
             >
-              {MARKETING_TEXT.secondaryCta}
-              <ChevronDown className="ml-1.5 h-4 w-4 opacity-60 transition-transform duration-300 group-hover:translate-y-0.5 group-hover:opacity-100" />
-            </Button>
+              {MARKETING_TEXT.heroTitle}
+            </h1>
+
+            {/* Subtitle */}
+            <p className="hero-fade-up hero-fade-up-3 mx-auto mt-6 max-w-xl text-lg leading-relaxed text-[#94A3B8] md:text-xl lg:mx-0">
+              {MARKETING_TEXT.heroSubtitle}
+            </p>
+
+            {/* Dual CTA buttons */}
+            <div className="hero-fade-up hero-fade-up-4 mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row lg:justify-start">
+              <LaunchButton
+                label={MARKETING_TEXT.primaryCta}
+                onClick={handleStartNow}
+                icon={<Plane className="h-5 w-5" />}
+                size="md"
+              />
+              <Button
+                variant="outline"
+                className="btn-glass btn-glass--dark group h-12 rounded-full px-8 text-base"
+                onClick={() => scrollTo("#features")}
+              >
+                {MARKETING_TEXT.secondaryCta}
+                <ChevronDown className="ml-1.5 h-4 w-4 opacity-60 transition-transform duration-300 group-hover:translate-y-0.5 group-hover:opacity-100" />
+              </Button>
+            </div>
+
+            {/* Trust badge */}
+            <p className="hero-fade-up hero-fade-up-5 mt-6 text-sm text-[#A0A0A0]">
+              {MARKETING_TEXT.trustBadge}
+            </p>
           </div>
 
-          {/* Trust badge */}
-          <p className="hero-fade-up hero-fade-up-5 mt-6 text-sm text-[#A0A0A0]">
-            {MARKETING_TEXT.trustBadge}
+          {/* Right: 产品演示窗口 */}
+          <div className="hero-fade-up hero-fade-up-5">
+            <HeroInterviewDemo />
+          </div>
+        </div>
+      </section>
+
+      {/* ===== PRODUCT MODULES (bento grid) ===== */}
+      <section
+        id="modules"
+        className="relative mx-auto w-full max-w-6xl scroll-mt-20 px-6 py-16 md:px-8 md:py-20"
+      >
+        <ScrollReveal className="mb-10 text-center">
+          <h2
+            className="bg-gradient-to-r from-[#5BB8D0] to-[#3996AE] bg-clip-text text-3xl font-bold text-transparent md:text-4xl"
+            style={{ filter: "drop-shadow(0 0 10px rgba(96, 165, 250, 0.2))" }}
+          >
+            {MARKETING_TEXT.modulesTitle}
+          </h2>
+          <p className="mx-auto mt-3 max-w-xl text-sm text-[#A0A0A0]">
+            {MARKETING_TEXT.modulesSubtitle}
           </p>
+        </ScrollReveal>
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
+          {MARKETING_MODULES.map((module, index) => {
+            const Icon = MODULE_ICON_MAP[module.icon] ?? LayoutGrid;
+            // 前 2 个主板块大卡占 3 列，后 3 个辅助板块小卡各占 2 列
+            const isPrimary = index < 2;
+            return (
+              <ScrollReveal
+                key={module.name}
+                delay={index * 0.1}
+                className={isPrimary ? "lg:col-span-3" : "lg:col-span-2"}
+              >
+                <article className="group h-full rounded-2xl border border-white/[0.06] bg-white/[0.03] p-6 backdrop-blur-md transition-all hover:border-[#5BB8D0]/20 hover:bg-white/[0.06] hover:shadow-[0_0_20px_rgba(91,184,208,0.06)]">
+                  <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#3996AE]/10 text-[#5BB8D0] transition-colors group-hover:bg-[#3996AE]/20">
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <h3 className="mb-2 text-lg font-semibold text-[#E0E0E0]">
+                    {module.name}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-[#A0A0A0]">
+                    {module.description}
+                  </p>
+                </article>
+              </ScrollReveal>
+            );
+          })}
         </div>
       </section>
 
@@ -429,6 +522,79 @@ export default function MarketingHomePage() {
                   {MARKETING_DEMEANOR.description}
                 </p>
               </div>
+            </div>
+          </div>
+        </section>
+      </ScrollReveal>
+
+      {/* ===== TECH ARCHITECTURE HIGHLIGHTS ===== */}
+      <section
+        id="tech"
+        className="relative mx-auto w-full max-w-6xl scroll-mt-20 px-6 py-16 md:px-8 md:py-20"
+      >
+        <ScrollReveal className="mb-8 text-center">
+          <h2
+            className="bg-gradient-to-r from-[#5BB8D0] to-[#3996AE] bg-clip-text text-3xl font-bold text-transparent md:text-4xl"
+            style={{ filter: "drop-shadow(0 0 10px rgba(96, 165, 250, 0.2))" }}
+          >
+            {MARKETING_TECH.title}
+          </h2>
+          <p className="mx-auto mt-3 max-w-xl text-sm text-[#A0A0A0]">
+            {MARKETING_TECH.subtitle}
+          </p>
+        </ScrollReveal>
+        {/* Tech stack badges */}
+        <ScrollReveal className="mb-10 flex flex-wrap items-center justify-center gap-2.5">
+          {MARKETING_TECH.badges.map((badge) => (
+            <span
+              key={badge}
+              className="rounded-full border border-white/[0.08] bg-white/[0.04] px-3.5 py-1.5 text-xs font-medium text-[#B0B0B0] transition-colors hover:border-[#5BB8D0]/30 hover:text-[#5BB8D0]"
+            >
+              {badge}
+            </span>
+          ))}
+        </ScrollReveal>
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {MARKETING_TECH.highlights.map((item, index) => {
+            const Icon = TECH_ICON_MAP[item.icon] ?? Workflow;
+            return (
+              <ScrollReveal key={item.title} delay={index * 0.08}>
+                <article className="group h-full rounded-2xl border border-white/[0.06] bg-white/[0.03] p-6 backdrop-blur-md transition-all hover:border-[#5BB8D0]/20 hover:bg-white/[0.06] hover:shadow-[0_0_20px_rgba(91,184,208,0.06)]">
+                  <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#3996AE]/10 text-[#5BB8D0] transition-colors group-hover:bg-[#3996AE]/20">
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <h3 className="mb-2 text-base font-semibold text-[#E0E0E0]">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-[#A0A0A0]">
+                    {item.description}
+                  </p>
+                </article>
+              </ScrollReveal>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* ===== FINAL CTA ===== */}
+      <ScrollReveal>
+        <section className="relative mx-auto w-full max-w-6xl px-6 py-16 md:px-8 md:py-24">
+          <div className="relative overflow-hidden rounded-3xl border border-white/[0.08] bg-gradient-to-br from-[#3996AE]/[0.12] via-transparent to-[#5BB8D0]/[0.06] px-6 py-14 text-center backdrop-blur-md md:py-20">
+            {/* 背景光晕 */}
+            <div className="pointer-events-none absolute left-1/2 top-0 h-64 w-[36rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#3996AE]/20 blur-[100px]" />
+            <h2 className="relative text-3xl font-bold text-[#E0E0E0] md:text-4xl">
+              {MARKETING_FINAL_CTA.title}
+            </h2>
+            <p className="relative mt-4 text-sm text-[#A0A0A0] md:text-base">
+              {MARKETING_FINAL_CTA.subtitle}
+            </p>
+            <div className="relative mt-8 flex justify-center">
+              <LaunchButton
+                label={MARKETING_FINAL_CTA.button}
+                onClick={handleStartNow}
+                icon={<Plane className="h-5 w-5" />}
+                size="md"
+              />
             </div>
           </div>
         </section>
