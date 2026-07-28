@@ -254,7 +254,7 @@ export default function MarketingHomePage() {
           aria-hidden="true"
         />
 
-        <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-10">
+        <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-[1fr_1.25fr] lg:gap-10">
           {/* Left: copy */}
           <div className="text-center lg:text-left">
             {/* Badge */}
@@ -265,9 +265,11 @@ export default function MarketingHomePage() {
 
             {/* Title */}
             <h1
-              className="hero-fade-up hero-fade-up-2 bg-gradient-to-r from-[#5BB8D0] to-[#3996AE] bg-clip-text text-5xl font-bold leading-tight tracking-tight text-transparent md:text-6xl lg:text-7xl"
+              className="hero-fade-up hero-fade-up-2 bg-gradient-to-r from-[#5BB8D0] to-[#3996AE] bg-clip-text text-4xl leading-tight text-transparent md:text-5xl lg:text-6xl"
               style={{
-                filter: "drop-shadow(0 0 20px rgba(96, 165, 250, 0.3))",
+                fontFamily: '"Audiowide", system-ui, sans-serif',
+                letterSpacing: "0.02em",
+                filter: "drop-shadow(0 0 20px rgba(96, 165, 250, 0.35))",
               }}
             >
               {MARKETING_TEXT.heroTitle}

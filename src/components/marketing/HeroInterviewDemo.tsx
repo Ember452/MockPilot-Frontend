@@ -189,15 +189,15 @@ export default function HeroInterviewDemo() {
       : MARKETING_HERO_DEMO.questionPill;
 
   return (
-    <div className="relative mx-auto w-full max-w-xl">
+    <div className="relative mx-auto w-full max-w-2xl">
       {/* Ambient glow */}
       <div
         className="pointer-events-none absolute -inset-6 rounded-3xl bg-[#3996AE]/20 opacity-40 blur-3xl"
         aria-hidden="true"
       />
 
-      {/* Window frame（轻微 3D 透视，hover 回正） */}
-      <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#0D0F1A]/90 shadow-[0_24px_60px_-12px_rgba(0,0,0,0.6)] backdrop-blur-xl transition-transform duration-500 [transform:perspective(1400px)_rotateX(4deg)_rotateY(-3deg)] hover:[transform:perspective(1400px)_rotateX(0deg)_rotateY(0deg)]">
+      {/* Window frame（轻微 3D 透视，hover 回正；16:10 真实电脑屏比例） */}
+      <div className="relative flex aspect-[16/10] flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0D0F1A]/90 shadow-[0_24px_60px_-12px_rgba(0,0,0,0.6)] backdrop-blur-xl transition-transform duration-500 [transform:perspective(1400px)_rotateX(4deg)_rotateY(-3deg)] hover:[transform:perspective(1400px)_rotateX(0deg)_rotateY(0deg)]">
         {/* Title bar */}
         <div className="flex items-center gap-2 border-b border-white/[0.08] bg-white/[0.03] px-4 py-2.5">
           <span className="h-2.5 w-2.5 rounded-full bg-[#FF5F57]" />
@@ -244,15 +244,15 @@ export default function HeroInterviewDemo() {
           </div>
         </div>
 
-        {/* Chat area（底部锚定，新消息把旧消息平滑上推） */}
-        <div className="relative">
+        {/* Chat area（底部锚定，新消息把旧消息平滑上推；高度由窗框比例自适应） */}
+        <div className="relative min-h-0 flex-1">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={cycle}
               initial={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.4 }}
-              className="flex h-72 flex-col justify-end gap-3 overflow-hidden px-4 py-4 md:h-80"
+              className="flex h-full flex-col justify-end gap-3 overflow-hidden px-4 py-4"
             >
               {SCRIPT.slice(0, visibleCount).map((step, index) => (
                 <DemoBubble
