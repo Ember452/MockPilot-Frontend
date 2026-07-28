@@ -1,3 +1,5 @@
+import type { ChatMode, RetrievedReference } from "@/types/knowledge";
+
 export interface PageResult<T> {
   records: T[];
   total: number;
@@ -26,6 +28,8 @@ export interface AiPropertyEntity {
   delFlag?: 0 | 1 | null;
   projectId?: string | null;
   organizationId?: string | null;
+  /** 归属用户名，null=系统公共模型 */
+  ownerUsername?: string | null;
 }
 
 // Frontend-safe DTO (apiKey/apiSecret removed)
@@ -42,6 +46,8 @@ export interface AiConversationEntity {
   status: number; // 1=in progress, 2=finished
   messageCount?: number;
   lastMessageTime?: string;
+  chatMode?: ChatMode | null;
+  kbId?: number | null;
   createTime?: string;
   updateTime?: string;
   delFlag?: number;
@@ -66,6 +72,7 @@ export interface AiMessageEntity {
   responseTime?: number;
   tokenCount?: number;
   errorMessage?: string;
+  references?: RetrievedReference[];
   createTime?: string;
   updateTime?: string;
   delFlag?: number;
@@ -116,9 +123,23 @@ export interface CreateConversationParams {
   userName: string;
   firstMessage?: string;
   aiId?: number;
+  kbId?: number;
 }
 
 export interface GetAiPropertiesParams {
+  isEnabled?: number;
+}
+
+// 创建/编辑/测试连接 用户自有模型（BYOK）参数
+export interface AiPropertySaveParams {
+  id?: number;
+  aiName: string;
+  aiType: string;
+  /** 编辑时留空表示不修改 */
+  apiKey?: string;
+  apiUrl?: string;
+  modelName?: string;
+  maxTokens?: number;
   isEnabled?: number;
 }
 
@@ -129,6 +150,8 @@ export interface GetConversationsParams {
   status?: number;
   title?: string;
   username?: string;
+  chatMode?: ChatMode;
+  kbId?: number;
 }
 
 export interface GetHistoryMessagesPageParams {
@@ -159,6 +182,7 @@ export interface ChatStreamParams {
 export interface StreamCallbacks {
   onMessage: (content: string) => void;
   onReasoning?: (content: string) => void;
+  onReferences?: (references: RetrievedReference[]) => void;
   onDone?: () => void;
   onError?: (error: Error) => void;
 }

@@ -5,7 +5,6 @@ import { useChatHistoryLoader } from "@/hooks/chat/useChatHistoryLoader";
 import { useChatRouteState } from "@/hooks/chat/useChatRouteState";
 import { useChatSendFlow } from "@/hooks/chat/useChatSendFlow";
 import { resetChatRuntime } from "@/store/slices/chatSlice";
-import type { ChatMode } from "@/types/knowledge";
 
 export function useChatPageController() {
   const dispatch = useAppDispatch();
@@ -34,8 +33,6 @@ export function useChatPageController() {
   const [input, setInput] = useState("");
   const handledInitialQueryKeyRef = useRef<string | null>(null);
   const { currentSessionId } = useAppSelector((state) => state.chat);
-  const [chatMode, setChatMode] = useState<ChatMode>("normal");
-  const [selectedKbId, setSelectedKbId] = useState<number | null>(null);
 
   useEffect(() => {
     if (!shouldRedirectToRuntimeSession || !currentSessionId) {
@@ -84,16 +81,9 @@ export function useChatPageController() {
       return;
     }
 
-    // RAG 模式下必须选择知识库
-    if (chatMode === "rag" && !selectedKbId) {
-      return;
-    }
-
     setInput("");
-    void sendMessage(nextInput, selectedModel?.id, {
-      kbId: chatMode === "rag" ? selectedKbId ?? undefined : undefined,
-    });
-  }, [input, isComposerBlocked, selectedModel, sendMessage, chatMode, selectedKbId]);
+    void sendMessage(nextInput, selectedModel?.id);
+  }, [input, isComposerBlocked, selectedModel, sendMessage]);
 
   return {
     history: {
@@ -110,12 +100,6 @@ export function useChatPageController() {
       models,
       selectedModel,
       setSelectedModel,
-    },
-    chatMode: {
-      mode: chatMode,
-      setMode: setChatMode,
-      selectedKbId,
-      setSelectedKbId,
     },
   };
 }

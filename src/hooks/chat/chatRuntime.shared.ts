@@ -36,6 +36,14 @@ export const normalizeHistoryMessages = (
       status: message.errorMessage
         ? CHAT_MESSAGE_STATUS.error
         : CHAT_MESSAGE_STATUS.done,
+      citations:
+        message.references && message.references.length > 0
+          ? message.references.map((ref) => ({
+              fileName: ref.fileName || "未知来源",
+              snippet: ref.snippet || "",
+              score: ref.score,
+            }))
+          : undefined,
     }))
     .sort((a, b) => a.timestamp - b.timestamp);
 };

@@ -15,6 +15,8 @@ export function useSidebarHistoryController(isCollapsed?: boolean) {
   const { conversations, fetchNextPage, hasNextPage, isFetchingNextPage, refetch: refetchConversations } =
     useConversations({
       enabled: shouldFetchConversations,
+      // 侧边栏历史仅展示普通会话（后端对无 chatMode 的存量会话做了 normal 兼容）
+      filter: { chatMode: "normal" },
     });
   const {
     interviewRecords,

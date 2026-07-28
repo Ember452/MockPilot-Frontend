@@ -38,5 +38,5 @@ export type ChatMessage = {
   tts?: ChatMessageTts;
   progressSteps?: string[];
   activeProgressStep?: number;
-  citations?: Array<{ fileName: string; snippet: string }>;
+  citations?: Array<{ fileName: string; snippet: string; score?: number }>;
 };

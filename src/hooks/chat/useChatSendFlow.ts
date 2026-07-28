@@ -25,6 +25,7 @@ import {
   failAssistantMessage,
   finishAssistantMessage,
   setActiveStream,
+  setAssistantCitations,
   setPendingOutbound,
   setChatRuntimeSession,
   type PendingOutbound,
@@ -155,6 +156,22 @@ export function useChatSendFlow({
                   return;
                 }
                 reasoningLimiter?.push(chunk);
+              },
+              onReferences: (references) => {
+                if (!isActiveRequest() || references.length === 0) {
+                  // 联网降级轮次 data 为空数组，不渲染来源卡片
+                  return;
+                }
+                dispatch(
+                  setAssistantCitations({
+                    id: outbound.assistantMessageId,
+                    citations: references.map((ref) => ({
+                      fileName: ref.fileName || "未知来源",
+                      snippet: ref.snippet || "",
+                      score: ref.score,
+                    })),
+                  }),
+                );
               },
               onDone: () => {
                 if (!isActiveRequest()) {
@@ -308,6 +325,7 @@ export function useChatSendFlow({
             userName: currentUser?.username || "Guest",
             firstMessage: nextContent,
             aiId,
+            kbId: options?.kbId,
           });
 
           if (!response?.sessionId) {
@@ -423,7 +441,11 @@ export function useChatSendFlow({
   useEffect(() => {
     return () => {
       if (typeof window !== "undefined") {
-        if (window.location.pathname.startsWith(ROUTES.chat)) {
+        const pathname = window.location.pathname;
+        if (
+          pathname.startsWith(ROUTES.chat) ||
+          pathname.startsWith(ROUTES.knowledge)
+        ) {
           return;
         }
       }

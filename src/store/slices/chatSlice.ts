@@ -129,6 +129,21 @@ export const chatSlice = createSlice({
       }
       message.status = "done";
     },
+    setAssistantCitations: (
+      state,
+      action: PayloadAction<{
+        id: string;
+        citations: NonNullable<ChatMessage["citations"]>;
+      }>,
+    ) => {
+      const message = state.messages.find(
+        (item) => item.id === action.payload.id,
+      );
+      if (!message) {
+        return;
+      }
+      message.citations = action.payload.citations;
+    },
     failAssistantMessage: (
       state,
       action: PayloadAction<{ id: string; errorMessage: string }>,
@@ -183,6 +198,7 @@ export const {
   appendAssistantChunk,
   appendAssistantReasoningChunk,
   finishAssistantMessage,
+  setAssistantCitations,
   failAssistantMessage,
   setActiveStream,
 } = chatSlice.actions;

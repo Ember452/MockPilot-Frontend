@@ -107,7 +107,9 @@ export const knowledgeService = {
         }
         try {
           const parsed = JSON.parse(msg.data);
-          if (parsed.type === "reasoning_content") {
+          if (parsed.type === "references") {
+            callbacks.onReferences?.(parsed.data ?? []);
+          } else if (parsed.type === "reasoning_content") {
             callbacks.onReasoning?.(parsed.content);
           } else if (parsed.type === "content") {
             callbacks.onMessage(parsed.content);

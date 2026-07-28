@@ -4,6 +4,7 @@ import type {
   AiMessageHistoryListResult,
   AiMessageHistoryPageResult,
   AiPropertiesPageResult,
+  AiPropertySaveParams,
   ChatStreamParams,
   CreateConversationParams,
   CreateConversationResponse,
@@ -141,6 +142,30 @@ export const aiService = {
         size: 100,
       },
     });
+  },
+
+  createAiProperty: (data: AiPropertySaveParams) => {
+    return service.post<void>("/xunzhi/v1/ai-properties", data);
+  },
+
+  updateAiProperty: (data: AiPropertySaveParams) => {
+    return service.put<void>("/xunzhi/v1/ai-properties", data);
+  },
+
+  deleteAiProperty: (id: number) => {
+    return service.delete<void>(`/xunzhi/v1/ai-properties/${id}`);
+  },
+
+  toggleAiPropertyStatus: (id: number, isEnabled: number) => {
+    return service.put<void>(
+      `/xunzhi/v1/ai-properties/${id}/status`,
+      undefined,
+      { params: { isEnabled } },
+    );
+  },
+
+  testAiPropertyConnection: (data: AiPropertySaveParams) => {
+    return service.post<string>("/xunzhi/v1/ai-properties/test", data);
   },
 
   getConversations: (params?: GetConversationsParams) => {

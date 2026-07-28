@@ -24,11 +24,20 @@ const InterviewReportPage = lazy(
 const InterviewReportDetailPage = lazy(
   () => import("@/pages/interview/InterviewReportDetailPage"),
 );
+const KnowledgeListPage = lazy(
+  () => import("@/pages/knowledge/KnowledgeListPage"),
+);
+const KnowledgeWorkspacePage = lazy(
+  () => import("@/pages/knowledge/KnowledgeWorkspacePage"),
+);
+const ModelSettingsPage = lazy(
+  () => import("@/pages/settings/ModelSettingsPage"),
+);
 
 function RouteLoadingScreen() {
   return (
-    <div className="flex min-h-[40vh] items-center justify-center bg-white">
-      <Loader2 className="h-8 w-8 animate-spin text-slate-400" />
+    <div className="flex min-h-[40vh] items-center justify-center bg-background">
+      <Loader2 className="h-8 w-8 animate-spin text-primary/60" />
     </div>
   );
 }
@@ -76,6 +85,18 @@ export const appRoutes: RouteObject[] = [
           {
             path: `${ROUTES.chat}/:sessionId?`,
             element: withRouteSuspense(<ChatPage />),
+          },
+          {
+            path: ROUTES.knowledge,
+            element: withRouteSuspense(<KnowledgeListPage />),
+          },
+          {
+            path: `${ROUTES.knowledge}/:kbId/:sessionId?`,
+            element: withRouteSuspense(<KnowledgeWorkspacePage />),
+          },
+          {
+            path: ROUTES.modelSettings,
+            element: withRouteSuspense(<ModelSettingsPage />),
           },
           {
             path: ROUTES.questionBank,

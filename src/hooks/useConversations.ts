@@ -2,14 +2,21 @@ import { useInfiniteQuery } from "@tanstack/react-query";
 import { aiService } from "@/services/aiService";
 import { useAppSelector } from "@/store/hooks";
 import type { UserRespDTO } from "@/types/auth";
+import type { ChatMode } from "@/types/knowledge";
 
 type ConversationUserIdentity =
   | Pick<UserRespDTO, "id" | "username">
   | null
   | undefined;
 
+export type ConversationListFilter = {
+  chatMode?: ChatMode;
+  kbId?: number;
+};
+
 type UseConversationsOptions = {
   enabled?: boolean;
+  filter?: ConversationListFilter;
 };
 
 export const getConversationUserKey = (user: ConversationUserIdentity) => {
@@ -21,8 +28,15 @@ export const getConversationUserKey = (user: ConversationUserIdentity) => {
   return "anonymous";
 };
 
-export const getConversationsQueryKey = (userKey: string, authEpoch: number) =>
-  ["conversations", userKey, authEpoch] as const;
+// 基础 key 保持不变：带 filter 的 key 以其为前缀，建会后的前缀失效能级联到所有过滤列表
+export const getConversationsQueryKey = (
+  userKey: string,
+  authEpoch: number,
+  filter?: ConversationListFilter,
+) =>
+  filter && (filter.chatMode || filter.kbId != null)
+    ? (["conversations", userKey, authEpoch, filter] as const)
+    : (["conversations", userKey, authEpoch] as const);
 
 export function useConversations(options: UseConversationsOptions = {}) {
   const { isAuthenticated, currentUser, authEpoch } = useAppSelector(
@@ -30,6 +44,7 @@ export function useConversations(options: UseConversationsOptions = {}) {
   );
   const userKey = getConversationUserKey(currentUser);
   const enabled = (options.enabled ?? true) && isAuthenticated;
+  const filter = options.filter;
 
   const {
     data,
@@ -39,11 +54,13 @@ export function useConversations(options: UseConversationsOptions = {}) {
     status,
     refetch,
   } = useInfiniteQuery({
-    queryKey: getConversationsQueryKey(userKey, authEpoch),
+    queryKey: getConversationsQueryKey(userKey, authEpoch, filter),
     queryFn: async ({ pageParam = 1 }) => {
       return aiService.getConversations({
         current: pageParam,
         size: 20,
+        chatMode: filter?.chatMode,
+        kbId: filter?.kbId,
       });
     },
     getNextPageParam: (lastPage) => {
