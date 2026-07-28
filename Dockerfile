@@ -23,7 +23,12 @@ RUN npm run build
 
 FROM nginx:1.27-alpine AS runtime
 
-COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
+# Backend upstream for the /api reverse proxy (overridable at runtime).
+ENV BACKEND_HOST=backend
+ENV BACKEND_PORT=8002
+
+# Rendered to /etc/nginx/conf.d/default.conf by the nginx entrypoint (envsubst).
+COPY docker/nginx.conf.template /etc/nginx/templates/default.conf.template
 COPY --from=builder /app/dist /usr/share/nginx/html
 
 EXPOSE 80
