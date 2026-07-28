@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import { BookOpen, MessageSquare, Settings2, Video } from "lucide-react";
+import { BarChart3, BookOpen, GraduationCap, MessageSquare, Settings2, Video } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ROUTES } from "@/lib/constants";
@@ -12,7 +12,9 @@ type SidebarNavProps = {
 const NAV_ITEMS: { path: string; label: string; icon: LucideIcon }[] = [
   { path: ROUTES.chat, label: "新对话", icon: MessageSquare },
   { path: ROUTES.knowledge, label: "知识库", icon: BookOpen },
+  { path: ROUTES.knowledgeDashboard, label: "观测看板", icon: BarChart3 },
   { path: ROUTES.interviewIntro, label: "AI 面试", icon: Video },
+  { path: ROUTES.review, label: "复习中心", icon: GraduationCap },
   { path: ROUTES.modelSettings, label: "模型设置", icon: Settings2 },
 ];
 
@@ -21,11 +23,19 @@ const PREFIX_MATCH_PATHS: string[] = [ROUTES.chat, ROUTES.knowledge];
 
 export default function SidebarNav({ isCollapsed }: SidebarNavProps) {
   const location = useLocation();
-  const isActive = (path: string) =>
-    PREFIX_MATCH_PATHS.includes(path)
+  const isActive = (path: string) => {
+    // 看板是知识库的子路径，需精确匹配且不让知识库项同时激活
+    if (path === ROUTES.knowledgeDashboard) {
+      return location.pathname === path;
+    }
+    if (path === ROUTES.knowledge && location.pathname === ROUTES.knowledgeDashboard) {
+      return false;
+    }
+    return PREFIX_MATCH_PATHS.includes(path)
       ? location.pathname === path ||
-        location.pathname.startsWith(`${path}/`)
+          location.pathname.startsWith(`${path}/`)
       : location.pathname === path;
+  };
 
   return (
     <div className="px-3">

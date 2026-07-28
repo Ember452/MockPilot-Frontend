@@ -6,8 +6,10 @@ export const ROUTES = {
   interviewReportDetail: "/interview/report/detail",
   chat: "/chat",
   knowledge: "/knowledge",
+  knowledgeDashboard: "/knowledge/dashboard",
   questionBank: "/question-bank",
   questionBankManage: "/question-bank/manage",
+  review: "/review",
   modelSettings: "/settings/models",
   auth: "/auth",
 } as const;

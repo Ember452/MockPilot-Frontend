@@ -30,6 +30,10 @@ const KnowledgeListPage = lazy(
 const KnowledgeWorkspacePage = lazy(
   () => import("@/pages/knowledge/KnowledgeWorkspacePage"),
 );
+const KnowledgeDashboardPage = lazy(
+  () => import("@/pages/knowledge/KnowledgeDashboardPage"),
+);
+const ReviewPage = lazy(() => import("@/pages/review/ReviewPage"));
 const ModelSettingsPage = lazy(
   () => import("@/pages/settings/ModelSettingsPage"),
 );
@@ -91,8 +95,17 @@ export const appRoutes: RouteObject[] = [
             element: withRouteSuspense(<KnowledgeListPage />),
           },
           {
+            // 静态段优先于 :kbId 动态段匹配
+            path: ROUTES.knowledgeDashboard,
+            element: withRouteSuspense(<KnowledgeDashboardPage />),
+          },
+          {
             path: `${ROUTES.knowledge}/:kbId/:sessionId?`,
             element: withRouteSuspense(<KnowledgeWorkspacePage />),
+          },
+          {
+            path: ROUTES.review,
+            element: withRouteSuspense(<ReviewPage />),
           },
           {
             path: ROUTES.modelSettings,
