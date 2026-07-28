@@ -12,9 +12,14 @@ interface UserState {
   authEpoch: number;
 }
 
+// ⚠️ DEV 临时绕过登录：仅在 `npm run dev` 下生效，生产构建自动失效。
+// 不写入 token，App.tsx 启动时不会触发 checkAuthStatus，因此该预置态不会被覆盖。
+// 想恢复正常登录校验时，把 DEV_BYPASS_AUTH 改回 false 即可。
+const DEV_BYPASS_AUTH = import.meta.env.DEV;
+
 const initialState: UserState = {
-  currentUser: null,
-  isAuthenticated: false,
+  currentUser: DEV_BYPASS_AUTH ? { id: 0, username: "DevUser" } : null,
+  isAuthenticated: DEV_BYPASS_AUTH,
   loading: false,
   error: null,
   authEpoch: 0,
