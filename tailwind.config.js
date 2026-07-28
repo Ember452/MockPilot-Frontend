@@ -45,6 +45,11 @@ export default {
           DEFAULT: "hsl(var(--link))",
           foreground: "hsl(var(--link-foreground))",
         },
+        brand: {
+          DEFAULT: "hsl(var(--brand-from))",
+          from: "hsl(var(--brand-from))",
+          to: "hsl(var(--brand-to))",
+        },
       },
       borderRadius: {
         lg: "var(--radius)",

@@ -56,11 +56,21 @@ export default function InterviewHeader({
           </div>
         ) : null}
         <div className="flex gap-2">
-          <Button variant="outline" size="sm" onClick={onOpenSketchpad}>
+          <Button
+            variant="outline"
+            size="sm"
+            className="btn-glass"
+            onClick={onOpenSketchpad}
+          >
             <NotebookPen className="mr-2 h-4 w-4" />
             构思板
           </Button>
-          <Button variant="outline" size="sm" onClick={onToggleCamera}>
+          <Button
+            variant="outline"
+            size="sm"
+            className="btn-glass"
+            onClick={onToggleCamera}
+          >
             {isCameraOpen ? (
               <Video className="mr-2 h-4 w-4" />
             ) : (
@@ -71,6 +81,7 @@ export default function InterviewHeader({
           <Button
             variant="destructive"
             size="sm"
+            className="btn-glass btn-glass--danger"
             disabled={isEndingInterview}
             onClick={onEndInterview}
           >

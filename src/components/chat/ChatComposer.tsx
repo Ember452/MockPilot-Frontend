@@ -25,7 +25,7 @@ export default function ChatComposer({
   return (
     <div
       className={cn(
-        "relative flex items-center gap-3 bg-white dark:bg-white/5 px-4 py-3 rounded-3xl border border-slate-200 dark:border-white/10 shadow-sm focus-within:ring-2 focus-within:ring-slate-200 dark:focus-within:ring-white/20 transition-all",
+        "composer-shell relative flex items-center gap-3 px-4 py-3 rounded-3xl",
         className,
       )}
     >

@@ -82,7 +82,7 @@ export default function InterviewResumeReferenceCard({
         !open && "select-none",
       )}
     >
-      <Card className="flex h-full flex-col overflow-hidden border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 shadow-2xl">
+      <Card className="flex h-full flex-col overflow-hidden border border-slate-200 dark:border-white/10 bg-white dark:bg-card shadow-2xl">
         <div className="flex items-start justify-between gap-3 border-b border-slate-200 dark:border-white/10 px-5 py-4">
           <div className="min-w-0">
             <div className="flex items-center gap-2 text-base font-semibold text-slate-900 dark:text-slate-200">

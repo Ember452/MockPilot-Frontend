@@ -147,7 +147,7 @@ export default function AuthFormCard({
 
   return (
     <Card
-      className="bg-white dark:bg-slate-900/80 dark:backdrop-blur-xl border border-border dark:border-white/10 rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.08)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.5)]"
+      className="bg-white dark:bg-card/80 dark:backdrop-blur-xl border border-border dark:border-white/10 rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.08)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.5)]"
       style={{ padding: "40px 32px" }}
     >
       {/* ── 胶囊切换标签（弹簧滑动指示器） ──────────────────── */}
@@ -274,15 +274,13 @@ export default function AuthFormCard({
         )}
       </motion.div>
 
-      {/* ── 提交按钮（shimmer 光泽扫过） ────────────────────── */}
+      {/* ── 提交按钮（Glass 3D 立体描边 + hover 流光） ────────────────────── */}
       <Button
         onClick={onSubmit}
         disabled={isSubmitting}
         className={cn(
-          "btn-shimmer w-full mt-8 rounded-xl bg-primary text-primary-foreground text-base font-semibold transition-all duration-200 ease-in-out border-0",
-          isSubmitting
-            ? "opacity-70 cursor-not-allowed hover:bg-primary hover:shadow-none hover:translate-y-0"
-            : "hover:bg-primary/90 hover:shadow-[0_6px_16px_rgba(0,0,0,0.15)] hover:-translate-y-px",
+          "btn-glass btn-glass--brand w-full mt-8 rounded-xl text-base font-semibold",
+          isSubmitting && "opacity-70 cursor-not-allowed",
         )}
         style={{ height: 52 }}
       >

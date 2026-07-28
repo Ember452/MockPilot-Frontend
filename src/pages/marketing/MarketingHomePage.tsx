@@ -7,6 +7,7 @@ import {
   Bot,
   BrainCircuit,
   CheckCircle2,
+  ChevronDown,
   ClipboardList,
   ExternalLink,
   FileText,
@@ -15,6 +16,7 @@ import {
   LayoutGrid,
   ListOrdered,
   MessageCircle,
+  Plane,
   ScanEye,
   Scale,
   Search,
@@ -23,6 +25,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import LaunchButton from "@/components/ui/LaunchButton";
 import MouseEffects from "@/components/ui/MouseEffects";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import { APP_BRAND_NAME } from "@/lib/branding";
@@ -126,7 +129,7 @@ export default function MarketingHomePage() {
         <div
           className="pointer-events-none absolute inset-x-0 top-0 h-px"
           style={{
-            background: "linear-gradient(90deg, transparent 0%, rgba(96,165,250,0.15) 50%, transparent 100%)",
+            background: "linear-gradient(90deg, transparent 0%, rgba(91,184,208,0.15) 50%, transparent 100%)",
           }}
         />
 
@@ -135,15 +138,15 @@ export default function MarketingHomePage() {
           <div className="group flex items-center gap-3">
             <div className="relative">
               <img
-                src="/xunzhi-mark.svg"
+                src="/mockpilot-mark.png"
                 alt={APP_BRAND_NAME}
-                className="relative z-10 h-9 w-9 rounded-full border border-white/20 object-cover transition-all group-hover:border-[#60A5FA]/40"
+                className="relative z-10 h-9 w-9 rounded-full border border-white/20 object-cover transition-all group-hover:border-[#5BB8D0]/40"
               />
-              <div className="absolute inset-0 rounded-full bg-[#3B82F6]/20 opacity-0 blur-md transition-opacity group-hover:opacity-100" />
+              <div className="absolute inset-0 rounded-full bg-[#3996AE]/20 opacity-0 blur-md transition-opacity group-hover:opacity-100" />
             </div>
             <span
-              className="bg-gradient-to-r from-[#60A5FA] to-[#3B82F6] bg-clip-text text-lg font-bold tracking-tight text-transparent"
-              style={{ filter: "drop-shadow(0 0 6px rgba(96,165,250,0.2))" }}
+              className="bg-gradient-to-r from-[#5BB8D0] to-[#3996AE] bg-clip-text text-lg font-bold tracking-tight text-transparent"
+              style={{ filter: "drop-shadow(0 0 6px rgba(91,184,208,0.2))" }}
             >
               {APP_BRAND_NAME}
             </span>
@@ -177,7 +180,7 @@ export default function MarketingHomePage() {
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm text-[#B0B0B0] transition-all hover:bg-white/[0.04] hover:text-[#60A5FA]"
+                  className="inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm text-[#B0B0B0] transition-all hover:bg-white/[0.04] hover:text-[#5BB8D0]"
                 >
                   {Icon && <Icon className="h-3.5 w-3.5 opacity-60" />}
                   {link.label}
@@ -187,16 +190,16 @@ export default function MarketingHomePage() {
             })}
           </nav>
 
-          {/* Right: CTA with pulse glow */}
+          {/* Right: CTA 纸飞机起飞按钮 */}
           <div className="relative">
-            <Button
-              size="sm"
-              className="relative z-10 h-9 rounded-full bg-gradient-to-r from-[#60A5FA] to-[#3B82F6] px-5 text-sm font-medium text-white transition-all hover:scale-105"
+            <LaunchButton
+              label={MARKETING_TEXT.startNow}
               onClick={handleStartNow}
-            >
-              {MARKETING_TEXT.startNow}
-            </Button>
-            <div className="absolute inset-0 rounded-full bg-[#3B82F6]/30 opacity-60 blur-lg transition-opacity hover:opacity-80" />
+              icon={<Plane className="h-4 w-4" />}
+              size="md"
+              className="relative z-10"
+            />
+            <div className="absolute inset-0 rounded-full bg-[#3996AE]/30 opacity-60 blur-lg transition-opacity hover:opacity-80" />
           </div>
         </div>
       </header>
@@ -206,20 +209,20 @@ export default function MarketingHomePage() {
         {/* Decorative blur orbs */}
         <div
           className="pointer-events-none absolute left-1/2 top-1/3 -z-0 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-20 blur-[120px]"
-          style={{ background: "radial-gradient(circle, #3B82F6 0%, transparent 70%)" }}
+          style={{ background: "radial-gradient(circle, #3996AE 0%, transparent 70%)" }}
           aria-hidden="true"
         />
 
         <div className="relative z-10 mx-auto w-full max-w-3xl text-center">
           {/* Badge */}
-          <div className="hero-fade-up hero-fade-up-1 mb-6 inline-flex items-center gap-2 rounded-full border border-[#3B82F6]/20 bg-[#3B82F6]/10 px-4 py-1.5 text-xs font-medium text-[#60A5FA]">
+          <div className="hero-fade-up hero-fade-up-1 mb-6 inline-flex items-center gap-2 rounded-full border border-[#3996AE]/20 bg-[#3996AE]/10 px-4 py-1.5 text-xs font-medium text-[#5BB8D0]">
             <Sparkles className="h-3.5 w-3.5" />
             AI 面试评估工具
           </div>
 
           {/* Title */}
           <h1
-            className="hero-fade-up hero-fade-up-2 bg-gradient-to-r from-[#60A5FA] to-[#3B82F6] bg-clip-text text-5xl font-bold leading-tight tracking-tight text-transparent md:text-7xl lg:text-8xl"
+            className="hero-fade-up hero-fade-up-2 bg-gradient-to-r from-[#5BB8D0] to-[#3996AE] bg-clip-text text-5xl font-bold leading-tight tracking-tight text-transparent md:text-7xl lg:text-8xl"
             style={{
               filter: "drop-shadow(0 0 20px rgba(96, 165, 250, 0.3))",
             }}
@@ -234,19 +237,19 @@ export default function MarketingHomePage() {
 
           {/* Dual CTA buttons */}
           <div className="hero-fade-up hero-fade-up-4 mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <Button
-              className="h-12 rounded-full bg-gradient-to-r from-[#60A5FA] to-[#3B82F6] px-8 text-base font-semibold text-white shadow-[0_0_16px_rgba(96,165,250,0.3)] transition-all hover:scale-105 hover:shadow-[0_0_24px_rgba(96,165,250,0.45)]"
+            <LaunchButton
+              label={MARKETING_TEXT.primaryCta}
               onClick={handleStartNow}
-            >
-              {MARKETING_TEXT.primaryCta}
-              <ArrowRight className="ml-2 h-4 w-4" />
-            </Button>
+              icon={<Plane className="h-5 w-5" />}
+              size="md"
+            />
             <Button
               variant="outline"
-              className="h-12 rounded-full border-white/15 bg-white/5 px-8 text-base text-[#E2E8F0] transition-all hover:border-[#60A5FA]/40 hover:bg-white/10 hover:shadow-[0_0_12px_rgba(96,165,250,0.15)]"
+              className="btn-glass btn-glass--dark group h-12 rounded-full px-8 text-base"
               onClick={() => scrollTo("#features")}
             >
               {MARKETING_TEXT.secondaryCta}
+              <ChevronDown className="ml-1.5 h-4 w-4 opacity-60 transition-transform duration-300 group-hover:translate-y-0.5 group-hover:opacity-100" />
             </Button>
           </div>
 
@@ -264,7 +267,7 @@ export default function MarketingHomePage() {
       >
         <ScrollReveal className="mb-10 text-center">
           <h2
-            className="bg-gradient-to-r from-[#60A5FA] to-[#3B82F6] bg-clip-text text-3xl font-bold text-transparent md:text-4xl"
+            className="bg-gradient-to-r from-[#5BB8D0] to-[#3996AE] bg-clip-text text-3xl font-bold text-transparent md:text-4xl"
             style={{ filter: "drop-shadow(0 0 10px rgba(96, 165, 250, 0.2))" }}
           >
             {MARKETING_TEXT.featuresTitle}
@@ -276,9 +279,9 @@ export default function MarketingHomePage() {
             return (
               <ScrollReveal key={item.title} delay={index * 0.1}>
                 <article
-                  className="group h-full rounded-2xl border border-white/[0.06] bg-white/[0.03] p-6 backdrop-blur-md transition-all hover:border-[#60A5FA]/20 hover:bg-white/[0.06] hover:shadow-[0_0_20px_rgba(96,165,250,0.06)]"
+                  className="group h-full rounded-2xl border border-white/[0.06] bg-white/[0.03] p-6 backdrop-blur-md transition-all hover:border-[#5BB8D0]/20 hover:bg-white/[0.06] hover:shadow-[0_0_20px_rgba(91,184,208,0.06)]"
                 >
-                  <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#3B82F6]/10 text-[#60A5FA] transition-colors group-hover:bg-[#3B82F6]/20">
+                  <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#3996AE]/10 text-[#5BB8D0] transition-colors group-hover:bg-[#3996AE]/20">
                     <Icon className="h-5 w-5" />
                   </div>
                   <h3 className="mb-2 text-base font-semibold text-[#E0E0E0]">
@@ -301,7 +304,7 @@ export default function MarketingHomePage() {
       >
         <ScrollReveal className="mb-10 text-center">
           <h2
-            className="bg-gradient-to-r from-[#60A5FA] to-[#3B82F6] bg-clip-text text-3xl font-bold text-transparent md:text-4xl"
+            className="bg-gradient-to-r from-[#5BB8D0] to-[#3996AE] bg-clip-text text-3xl font-bold text-transparent md:text-4xl"
             style={{ filter: "drop-shadow(0 0 10px rgba(96, 165, 250, 0.2))" }}
           >
             多 Agent 协作面试
@@ -318,8 +321,8 @@ export default function MarketingHomePage() {
             const isLast = index === MARKETING_AGENTS.length - 1;
             const card = (
               <ScrollReveal delay={index * 0.12} direction={index % 2 === 0 ? "up" : "down"} className="flex h-full flex-1">
-                <div className="group flex h-full flex-col rounded-2xl border border-white/[0.06] bg-white/[0.03] p-5 text-center backdrop-blur-md transition-all hover:border-[#60A5FA]/20 hover:bg-white/[0.06]">
-                  <div className="mx-auto mb-3 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#3B82F6]/10 text-[#60A5FA] transition-colors group-hover:bg-[#3B82F6]/20">
+                <div className="group flex h-full flex-col rounded-2xl border border-white/[0.06] bg-white/[0.03] p-5 text-center backdrop-blur-md transition-all hover:border-[#5BB8D0]/20 hover:bg-white/[0.06]">
+                  <div className="mx-auto mb-3 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#3996AE]/10 text-[#5BB8D0] transition-colors group-hover:bg-[#3996AE]/20">
                     <Icon className="h-6 w-6" />
                   </div>
                   <h3 className="mb-1 text-sm font-semibold text-[#E0E0E0]">
@@ -339,7 +342,7 @@ export default function MarketingHomePage() {
             ) : (
               <div key={agent.name} className="flex items-center gap-3 lg:flex-1">
                 {card}
-                <ArrowRight className="hidden h-4 w-4 shrink-0 text-[#3B82F6]/40 lg:block" />
+                <ArrowRight className="hidden h-4 w-4 shrink-0 text-[#3996AE]/40 lg:block" />
               </div>
             );
           })}
@@ -362,9 +365,9 @@ export default function MarketingHomePage() {
                 {MARKETING_WORKFLOW.map((step, index) => (
                   <ScrollReveal key={step} delay={0.15 + index * 0.1}>
                     <li
-                      className="flex items-start gap-3 rounded-xl border border-white/[0.06] bg-white/[0.02] px-4 py-3 transition-colors hover:border-[#60A5FA]/15"
+                      className="flex items-start gap-3 rounded-xl border border-white/[0.06] bg-white/[0.02] px-4 py-3 transition-colors hover:border-[#5BB8D0]/15"
                     >
-                      <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#3B82F6]/15 text-xs font-semibold text-[#60A5FA]">
+                      <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#3996AE]/15 text-xs font-semibold text-[#5BB8D0]">
                         {index + 1}
                       </span>
                       <span className="text-sm text-[#D0D0D0]">{step}</span>
@@ -387,7 +390,7 @@ export default function MarketingHomePage() {
                     <li
                       className="flex items-start gap-3 text-sm text-[#D0D0D0]"
                     >
-                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#60A5FA]" />
+                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#5BB8D0]" />
                       {outcome}
                     </li>
                   </ScrollReveal>
@@ -401,22 +404,22 @@ export default function MarketingHomePage() {
       {/* ===== DEMEANOR ANALYSIS SHOWCASE ===== */}
       <ScrollReveal>
         <section className="relative mx-auto w-full max-w-6xl scroll-mt-20 px-6 py-10 md:px-8 md:py-16">
-          <div className="overflow-hidden rounded-2xl border border-white/[0.08] bg-gradient-to-br from-[#3B82F6]/[0.06] to-transparent p-6 backdrop-blur-md md:p-10">
+          <div className="overflow-hidden rounded-2xl border border-white/[0.08] bg-gradient-to-br from-[#3996AE]/[0.06] to-transparent p-6 backdrop-blur-md md:p-10">
             <div className="flex flex-col items-center gap-8 md:flex-row">
               {/* Left: Icon + visual */}
               <div className="flex shrink-0 items-center justify-center">
                 <div className="relative">
-                  <div className="flex h-28 w-28 items-center justify-center rounded-2xl border border-[#60A5FA]/20 bg-[#3B82F6]/10">
-                    <ScanEye className="h-14 w-14 text-[#60A5FA]" />
+                  <div className="flex h-28 w-28 items-center justify-center rounded-2xl border border-[#5BB8D0]/20 bg-[#3996AE]/10">
+                    <ScanEye className="h-14 w-14 text-[#5BB8D0]" />
                   </div>
-                  <div className="absolute -right-2 -top-2 rounded-full border border-[#60A5FA]/30 bg-[#0A0A0A] px-2.5 py-1 text-[10px] font-semibold text-[#60A5FA]">
+                  <div className="absolute -right-2 -top-2 rounded-full border border-[#5BB8D0]/30 bg-[#0A0A0A] px-2.5 py-1 text-[10px] font-semibold text-[#5BB8D0]">
                     AI
                   </div>
                 </div>
               </div>
               {/* Right: Content */}
               <div className="text-center md:text-left">
-                <p className="mb-1 text-xs font-semibold tracking-wider text-[#60A5FA]">
+                <p className="mb-1 text-xs font-semibold tracking-wider text-[#5BB8D0]">
                   {MARKETING_DEMEANOR.subtitle}
                 </p>
                 <h2 className="mt-1 text-2xl font-bold text-[#E0E0E0] md:text-3xl">
@@ -438,11 +441,11 @@ export default function MarketingHomePage() {
           {/* Left: Brand */}
           <div className="flex items-center gap-2.5">
             <img
-              src="/xunzhi-mark.svg"
+              src="/mockpilot-mark.png"
               alt={APP_BRAND_NAME}
               className="h-7 w-7 rounded-full border border-white/15 object-cover"
             />
-            <span className="bg-gradient-to-r from-[#60A5FA] to-[#3B82F6] bg-clip-text text-sm font-bold text-transparent">
+            <span className="bg-gradient-to-r from-[#5BB8D0] to-[#3996AE] bg-clip-text text-sm font-bold text-transparent">
               {APP_BRAND_NAME}
             </span>
             <span className="ml-2 text-xs text-[#606060]">
@@ -458,7 +461,7 @@ export default function MarketingHomePage() {
                 href={link.href}
                 target={link.href.startsWith("http") ? "_blank" : undefined}
                 rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                className="text-xs text-[#808080] transition-colors hover:text-[#60A5FA]"
+                className="text-xs text-[#808080] transition-colors hover:text-[#5BB8D0]"
               >
                 {link.label === "GitHub" ? (
                   <span className="flex items-center gap-1">

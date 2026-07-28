@@ -51,7 +51,7 @@ export default function InterviewResumePreviewContent({
   return (
     <div
       ref={containerRef}
-      className="h-full overflow-x-hidden overflow-y-scroll overscroll-contain rounded-xl border border-slate-100 dark:border-white/10 bg-white dark:bg-slate-900 p-3 [scrollbar-gutter:stable]"
+      className="h-full overflow-x-hidden overflow-y-scroll overscroll-contain rounded-xl border border-slate-100 dark:border-white/10 bg-white dark:bg-card p-3 [scrollbar-gutter:stable]"
       onWheelCapture={(event) => event.stopPropagation()}
     >
       {resumePreviewSource ? (

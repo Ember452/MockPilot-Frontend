@@ -74,7 +74,7 @@ export default function InterviewResumeUploadCard({
           {showUploadButton ? (
             <Button
               variant="outline"
-              className="rounded-full"
+              className="btn-glass rounded-full"
               disabled={isResumeUploading}
               onClick={() => fileInputRef.current?.click()}
             >

@@ -10,8 +10,10 @@
     --card-foreground: 222.2 84% 4.9%;
     --popover: 0 0% 100%;
     --popover-foreground: 222.2 84% 4.9%;
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    --primary: 192 51% 45%;
+    --primary-foreground: 0 0% 100%;
+    --brand-from: 192 51% 45%;
+    --brand-to: 191 94% 26%;
     --secondary: 210 40% 96.1%;
     --secondary-foreground: 222.2 47.4% 11.2%;
     --muted: 210 40% 96.1%;
@@ -22,9 +24,9 @@
     --destructive-foreground: 210 40% 98%;
     --border: 214.3 31.8% 91.4%;
     --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --ring: 192 51% 45%;
     --radius: 0.5rem;
-    --link: 217 91% 60%;
+    --link: 192 80% 38%;
     --link-foreground: 0 0% 100%;
     --chart-1: 12 76% 61%;
     --chart-2: 173 58% 39%;
@@ -34,27 +36,29 @@
   }
 
   .dark {
-    --background: 222 47% 6%;
+    --background: 240 6% 6%;
     --foreground: 210 20% 92%;
-    --card: 222 40% 10%;
+    --card: 240 5% 9%;
     --card-foreground: 210 20% 92%;
-    --popover: 222 40% 10%;
+    --popover: 240 5% 9%;
     --popover-foreground: 210 20% 92%;
-    --primary: 210 40% 85%;
-    --primary-foreground: 222 47% 6%;
-    --secondary: 220 30% 15%;
+    --primary: 192 55% 50%;
+    --primary-foreground: 0 0% 100%;
+    --brand-from: 192 65% 58%;
+    --brand-to: 192 51% 45%;
+    --secondary: 240 4% 14%;
     --secondary-foreground: 210 20% 92%;
-    --muted: 220 30% 15%;
-    --muted-foreground: 215 15% 60%;
-    --accent: 220 30% 15%;
+    --muted: 240 4% 14%;
+    --muted-foreground: 215 10% 62%;
+    --accent: 240 4% 14%;
     --accent-foreground: 210 20% 92%;
     --destructive: 0 62.8% 45%;
     --destructive-foreground: 210 20% 92%;
-    --border: 220 25% 18%;
-    --input: 220 25% 18%;
-    --ring: 212 27% 50%;
-    --link: 213 94% 68%;
-    --link-foreground: 222 47% 6%;
+    --border: 240 4% 18%;
+    --input: 240 4% 18%;
+    --ring: 192 55% 50%;
+    --link: 192 80% 60%;
+    --link-foreground: 0 0% 100%;
     --chart-1: 220 70% 50%;
     --chart-2: 160 60% 45%;
     --chart-3: 30 80% 55%;
@@ -113,7 +117,7 @@
 }
 
 .dark .dark-gradient-bg {
-  background: linear-gradient(180deg, #1a1a2e 0%, #16213e 50%, #0a0a1a 100%);
+  background: linear-gradient(180deg, #1b1b1f 0%, #1f1f24 50%, #0b0b0d 100%);
 }
 
 /* Auth page background — light by default, dark glass gradient in dark mode */
@@ -121,7 +125,7 @@
   background: linear-gradient(135deg, #e8f0fe 0%, #f0f4f8 40%, #f5f7fa 100%);
 }
 .dark .auth-bg {
-  background: linear-gradient(135deg, #0a0a1a 0%, #16213e 50%, #1a1a2e 100%);
+  background: linear-gradient(135deg, #0b0b0d 0%, #1f1f24 50%, #1b1b1f 100%);
 }
 
 /* ── Aurora blobs (方案A 极光流动背景) ─────────────────────── */
@@ -159,7 +163,7 @@
 .aurora-blob-2 { background: #fbcfe8; opacity: 0.4; }
 .aurora-blob-3 { background: #bbf7d0; opacity: 0.35; }
 /* dark: neon, echoes the mouse trail */
-.dark .aurora-blob-1 { background: #60a5fa; opacity: 0.28; }
+.dark .aurora-blob-1 { background: #22d3ee; opacity: 0.28; }
 .dark .aurora-blob-2 { background: #a78bfa; opacity: 0.24; }
 .dark .aurora-blob-3 { background: #34d399; opacity: 0.18; }
 
@@ -372,4 +376,693 @@
   to {
     opacity: 1;
   }
+}
+
+/* ── Launch button (飞机起飞按钮, adapted from Uiverse marcelodolza) ─── */
+/* 主体保留浅灰白立体玻璃质感，高光/波动/尾迹色用品牌青 */
+.launch-btn {
+  --launch-primary: hsl(var(--brand-to));
+  --launch-n1: #f7f8f7;
+  --launch-n2: #e7e7e7;
+  --launch-radius: 34px;
+
+  cursor: pointer;
+  border-radius: var(--launch-radius);
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.3);
+  border: none;
+  box-shadow:
+    0 0.5px 0.5px 1px rgba(255, 255, 255, 0.2),
+    0 10px 20px rgba(0, 0, 0, 0.2),
+    0 4px 5px 0px rgba(0, 0, 0, 0.05);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  min-width: 200px;
+  padding: 20px;
+  height: 68px;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 600;
+  color: #1a1a1a;
+  overflow: visible;
+  isolation: isolate;
+}
+.dark .launch-btn {
+  --launch-primary: hsl(var(--brand-from));
+  --launch-n1: #1e293b;
+  --launch-n2: #0b1220;
+  color: #e2e8f0;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.5);
+  box-shadow:
+    0 0.5px 0.5px 1px rgba(255, 255, 255, 0.08),
+    0 10px 20px rgba(0, 0, 0, 0.45),
+    0 4px 5px 0px rgba(0, 0, 0, 0.3);
+}
+
+/* 中号胶囊变体：导航栏 / 营销页 CTA（全圆角更圆润） */
+.launch-btn--md {
+  min-width: 0;
+  height: 48px;
+  padding: 0 26px 0 22px;
+  --launch-radius: 24px;
+  font-size: 15px;
+}
+.launch-btn--md .state {
+  padding-left: 26px;
+}
+.launch-btn--md .state .icon {
+  transform: scale(1);
+}
+.launch-btn--md::before {
+  inset: 5px 4px 4px 4px;
+  border-radius: calc(var(--launch-radius) - 4px);
+}
+.launch-btn--md .outline {
+  inset: -2px -2.5px;
+}
+
+/* 小尺寸变体：圆形图标按钮（用于发送） */
+.launch-btn--sm {
+  min-width: 0;
+  padding: 0;
+  height: 36px;
+  width: 36px;
+  --launch-radius: 50%;
+  font-size: 0;
+}
+.launch-btn--sm .state p {
+  display: none;
+}
+.launch-btn--sm .state {
+  padding-left: 0;
+}
+.launch-btn--sm .state .icon {
+  position: relative;
+  transform: scale(1);
+}
+.launch-btn--sm::before {
+  inset: 4px;
+  border-radius: 50%;
+}
+.launch-btn--sm .outline {
+  inset: -2px;
+  border-radius: 50%;
+}
+
+.launch-btn:hover {
+  transform: scale(1.02);
+  box-shadow:
+    0 0 1px 2px rgba(255, 255, 255, 0.3),
+    0 15px 30px rgba(0, 0, 0, 0.3),
+    0 10px 3px -3px rgba(0, 0, 0, 0.04);
+}
+.launch-btn:active {
+  transform: scale(1);
+}
+.launch-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  transform: none !important;
+}
+.launch-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--launch-radius);
+  border: 2.5px solid transparent;
+  background:
+    linear-gradient(var(--launch-n1), var(--launch-n2)) padding-box,
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.45))
+      border-box;
+  z-index: 0;
+  transition: all 0.4s ease;
+}
+.launch-btn:hover::after {
+  transform: scale(1.05, 1.1);
+  box-shadow: inset 0 -1px 3px 0 rgba(255, 255, 255, 1);
+}
+.launch-btn::before {
+  content: "";
+  inset: 7px 6px 6px 6px;
+  position: absolute;
+  background: linear-gradient(to top, var(--launch-n1), var(--launch-n2));
+  border-radius: calc(var(--launch-radius) - 6px);
+  filter: blur(0.5px);
+  z-index: 2;
+}
+
+.launch-btn .state {
+  padding-left: 29px;
+  z-index: 3;
+  display: flex;
+  position: relative;
+}
+.launch-btn .state .icon {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  margin: auto;
+  transform: scale(1.25);
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--launch-primary);
+}
+.launch-btn .state .icon svg {
+  overflow: visible;
+}
+
+/* 旋转光晕 outline */
+.launch-btn .outline {
+  position: absolute;
+  border-radius: inherit;
+  overflow: hidden;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  inset: -2px -3.5px;
+  pointer-events: none;
+}
+.launch-btn .outline::before {
+  content: "";
+  position: absolute;
+  inset: -100%;
+  background: conic-gradient(
+    from 180deg,
+    transparent 60%,
+    var(--launch-primary) 80%,
+    transparent 100%
+  );
+  animation: launch-spin 2s linear infinite;
+  animation-play-state: paused;
+}
+@keyframes launch-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.launch-btn:hover .outline {
+  opacity: 1;
+}
+.launch-btn:hover .outline::before {
+  animation-play-state: running;
+}
+
+/* 文字逐字 */
+.launch-btn .state p {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+}
+.launch-btn .state p span {
+  display: block;
+  opacity: 0;
+  animation: launch-slideDown 0.8s ease forwards calc(var(--i) * 0.03s);
+}
+.launch-btn:hover p span {
+  opacity: 1;
+  animation: launch-wave 0.5s ease forwards calc(var(--i) * 0.02s);
+}
+@keyframes launch-wave {
+  30% {
+    opacity: 1;
+    transform: translateY(4px);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-3px);
+    color: var(--launch-primary);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes launch-slideDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-20px) translateX(5px) rotate(-90deg);
+    color: var(--launch-primary);
+    filter: blur(5px);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(4px) rotate(0);
+    filter: blur(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 飞机 land 入场 + hover 旋转 */
+.launch-btn .state--default .icon svg {
+  animation: launch-land 0.6s ease forwards;
+}
+.launch-btn:hover .state--default .icon {
+  transform: rotate(45deg) scale(1.25);
+}
+.launch-btn--md:hover .state--default .icon {
+  transform: rotate(45deg) scale(1);
+}
+.launch-btn--sm:hover .state--default .icon {
+  transform: rotate(45deg) scale(1.1);
+}
+
+/* 起飞动画：由 .is-launching 触发（点击后） */
+.launch-btn.is-launching {
+  pointer-events: none;
+}
+.launch-btn.is-launching .state--default svg {
+  animation: launch-takeOff 0.8s linear forwards;
+}
+.launch-btn.is-launching .state--default .icon {
+  transform: rotate(0) scale(1.25);
+}
+.launch-btn.is-launching .state--default p span {
+  opacity: 1;
+  animation: launch-disappear 0.6s ease forwards calc(var(--i) * 0.03s);
+}
+@keyframes launch-takeOff {
+  0% {
+    opacity: 1;
+  }
+  60% {
+    opacity: 1;
+    transform: translateX(70px) rotate(45deg) scale(2);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(160px) rotate(45deg) scale(0);
+  }
+}
+@keyframes launch-disappear {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateX(5px) translateY(20px);
+    color: var(--launch-primary);
+    filter: blur(5px);
+  }
+}
+@keyframes launch-land {
+  0% {
+    transform: translateX(-60px) translateY(30px) rotate(-50deg) scale(2);
+    opacity: 0;
+    filter: blur(3px);
+  }
+  100% {
+    transform: translateX(0) translateY(0) rotate(0);
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+/* 尾迹 contrail */
+.launch-btn .state--default .icon::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  height: 2px;
+  width: 0;
+  left: -5px;
+  background: linear-gradient(to right, transparent, var(--launch-primary));
+}
+.launch-btn.is-launching .state--default .icon::before {
+  animation: launch-contrail 0.8s linear forwards;
+}
+@keyframes launch-contrail {
+  0% {
+    width: 0;
+    opacity: 1;
+  }
+  8% {
+    width: 15px;
+  }
+  60% {
+    opacity: 0.7;
+    width: 80px;
+  }
+  100% {
+    opacity: 0;
+    width: 160px;
+  }
+}
+
+/* 起飞后 sent 状态 */
+.launch-btn .state--sent {
+  display: none;
+}
+.launch-btn.is-launching .state--sent {
+  display: flex;
+  z-index: 3;
+  align-items: center;
+  justify-content: center;
+}
+.launch-btn.is-launching .state--sent svg {
+  opacity: 0;
+  animation: launch-appear 1.2s ease forwards 0.6s;
+  color: var(--launch-primary);
+}
+@keyframes launch-appear {
+  0% {
+    opacity: 0;
+    transform: scale(4) rotate(-40deg);
+    filter: blur(4px);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(0.6);
+    filter: blur(1px);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .launch-btn .state p span,
+  .launch-btn .state--default .icon svg,
+  .launch-btn .outline::before,
+  .launch-btn.is-launching .state--default svg,
+  .launch-btn.is-launching .state--default p span,
+  .launch-btn.is-launching .state--default .icon::before,
+  .launch-btn.is-launching .state--sent svg {
+    animation: none !important;
+  }
+  .launch-btn .state p span {
+    opacity: 1;
+  }
+}
+
+/* ── Composer shell：输入框毛玻璃 + 凹陷内阴影 + 聚焦品牌青发光 ─── */
+.composer-shell {
+  background-color: rgb(255 255 255 / 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgb(241 245 249 / 0.8);
+  box-shadow:
+    inset 0 1px 2px rgba(15, 23, 42, 0.05),
+    0 2px 10px -2px rgba(15, 23, 42, 0.05);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.composer-shell:hover {
+  border-color: rgb(203 213 225 / 0.9);
+  box-shadow:
+    inset 0 1px 2px rgba(15, 23, 42, 0.06),
+    0 6px 18px -4px rgba(15, 23, 42, 0.1);
+}
+.composer-shell:focus-within {
+  border-color: hsl(var(--brand-from) / 0.5);
+  box-shadow:
+    inset 0 1px 2px rgba(15, 23, 42, 0.05),
+    0 0 0 4px hsl(var(--brand-from) / 0.12);
+}
+.dark .composer-shell {
+  background-color: rgb(255 255 255 / 0.05);
+  border-color: rgb(255 255 255 / 0.1);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.35),
+    0 2px 10px -2px rgba(0, 0, 0, 0.3);
+}
+.dark .composer-shell:hover {
+  border-color: rgb(255 255 255 / 0.2);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.35),
+    0 6px 18px -4px rgba(0, 0, 0, 0.4);
+}
+.dark .composer-shell:focus-within {
+  border-color: hsl(var(--brand-from) / 0.55);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.35),
+    0 0 0 4px hsl(var(--brand-from) / 0.18);
+}
+
+/* 输入框平滑品牌青滚动条 */
+.composer-shell textarea {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--brand-from) / 0.3) transparent;
+}
+.composer-shell textarea::-webkit-scrollbar {
+  width: 6px;
+}
+.composer-shell textarea::-webkit-scrollbar-track {
+  background: transparent;
+}
+.composer-shell textarea::-webkit-scrollbar-thumb {
+  background-color: hsl(var(--brand-from) / 0.3);
+  border-radius: 9999px;
+}
+.composer-shell textarea::-webkit-scrollbar-thumb:hover {
+  background-color: hsl(var(--brand-from) / 0.5);
+}
+
+/* 全局统一细滚动条：默认低调中性，hover 提亮为品牌青 */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--muted-foreground) / 0.25) transparent;
+}
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: hsl(var(--muted-foreground) / 0.25);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: hsl(var(--brand-from) / 0.5);
+  background-clip: content-box;
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* ── Glass 3D 按钮通用类（参照 Uiverse marcelodolza，可直接叠加在任意 Button 上） ───
+   立体分层阴影 + 渐变描边(::after) + 内层玻璃面板(::before) + hover 缩放与旋转流光描边，
+   免额外 DOM：伪元素置于负 z-index，按钮文字天然浮在最上层 */
+@property --glass-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.btn-glass {
+  --glass-n1: #f7f8f7;
+  --glass-n2: #e7e7e7;
+  --glass-glow: hsl(var(--brand-to));
+
+  position: relative;
+  isolation: isolate;
+  border: none;
+  background: transparent;
+  color: #334155;
+  overflow: visible;
+  box-shadow:
+    0 0.5px 0.5px 1px rgba(255, 255, 255, 0.2),
+    0 6px 14px rgba(0, 0, 0, 0.12),
+    0 2px 3px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
+}
+/* 渐变描边层：padding-box 主体 + border-box 描边 双渐变 */
+.btn-glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid transparent;
+  background:
+    linear-gradient(var(--glass-n1), var(--glass-n2)) padding-box,
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.35))
+      border-box;
+  z-index: -2;
+  transition: all 0.4s ease;
+}
+/* 内层玻璃面板 */
+.btn-glass::before {
+  content: "";
+  position: absolute;
+  inset: 4px 3px 3px 3px;
+  border-radius: inherit;
+  background: linear-gradient(to top, var(--glass-n1), var(--glass-n2));
+  filter: blur(0.5px);
+  z-index: -1;
+}
+.btn-glass:hover {
+  background: transparent;
+  color: #0f172a;
+  transform: translateY(-1px) scale(1.02);
+  box-shadow:
+    0 0 1px 2px rgba(255, 255, 255, 0.3),
+    0 10px 22px rgba(0, 0, 0, 0.18),
+    0 0 12px hsl(var(--brand-from) / 0.25);
+}
+/* hover 时描边切换为旋转流光 conic 渐变 */
+.btn-glass:hover::after {
+  background:
+    linear-gradient(var(--glass-n1), var(--glass-n2)) padding-box,
+    conic-gradient(
+        from var(--glass-angle),
+        rgba(0, 0, 0, 0.25) 0%,
+        var(--glass-glow) 20%,
+        rgba(0, 0, 0, 0.25) 40%
+      )
+      border-box;
+  animation: glass-border-spin 2s linear infinite;
+}
+@keyframes glass-border-spin {
+  to {
+    --glass-angle: 360deg;
+  }
+}
+.btn-glass:active {
+  transform: scale(0.98);
+}
+.btn-glass:disabled {
+  transform: none;
+}
+
+.dark .btn-glass {
+  --glass-n1: #1e293b;
+  --glass-n2: #0b1220;
+  --glass-glow: hsl(var(--brand-from));
+  color: #cbd5e1;
+  box-shadow:
+    0 0.5px 0.5px 1px rgba(255, 255, 255, 0.08),
+    0 6px 14px rgba(0, 0, 0, 0.4),
+    0 2px 3px rgba(0, 0, 0, 0.3);
+}
+.dark .btn-glass:hover {
+  color: #f1f5f9;
+  box-shadow:
+    0 0 1px 2px rgba(255, 255, 255, 0.12),
+    0 10px 22px rgba(0, 0, 0, 0.5),
+    0 0 12px hsl(var(--brand-from) / 0.3);
+}
+
+/* 深色页面 ghost 变体（营销页等固定深色背景，不依赖 .dark 类）：
+   色相跟随页面底色（#101020 → #1A1A2E 紫黑调），描边改浅白玻璃边，
+   hover 品牌青流光，衬托旁边的实心主 CTA */
+.btn-glass--dark {
+  --glass-n1: #232333;
+  --glass-n2: #101018;
+  --glass-glow: #5bb8d0;
+  color: #e2e8f0;
+  box-shadow:
+    0 0.5px 0.5px 1px rgba(255, 255, 255, 0.06),
+    0 6px 14px rgba(0, 0, 0, 0.4),
+    0 2px 3px rgba(0, 0, 0, 0.3);
+}
+/* 黑底上黑描边不可见，改为页面同款浅白玻璃边（上亮下暗） */
+.btn-glass--dark::after {
+  background:
+    linear-gradient(var(--glass-n1), var(--glass-n2)) padding-box,
+    linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.16),
+        rgba(255, 255, 255, 0.03)
+      )
+      border-box;
+}
+.btn-glass--dark:hover {
+  color: #f1f5f9;
+  box-shadow:
+    0 0 1px 2px rgba(255, 255, 255, 0.1),
+    0 10px 22px rgba(0, 0, 0, 0.5),
+    0 0 12px rgba(91, 184, 208, 0.35);
+}
+
+/* 品牌青主 CTA 变体（登录/注册等主按钮） */
+.btn-glass--brand,
+.dark .btn-glass--brand {
+  --glass-n1: hsl(var(--brand-from));
+  --glass-n2: hsl(var(--brand-to));
+  --glass-glow: #ffffff;
+  color: #fff;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.25);
+}
+.btn-glass--brand:hover,
+.dark .btn-glass--brand:hover {
+  color: #fff;
+}
+
+/* 危险操作变体（结束面试等） */
+.btn-glass--danger,
+.dark .btn-glass--danger {
+  --glass-n1: #f87171;
+  --glass-n2: #dc2626;
+  --glass-glow: #fecaca;
+  color: #fff;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.25);
+}
+.btn-glass--danger:hover,
+.dark .btn-glass--danger:hover {
+  color: #fff;
+  box-shadow:
+    0 0 1px 2px rgba(255, 255, 255, 0.25),
+    0 10px 22px rgba(220, 38, 38, 0.3),
+    0 0 12px rgba(248, 113, 113, 0.4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-glass,
+  .btn-glass:hover::after {
+    animation: none !important;
+    transition: none;
+  }
+  .btn-glass:hover {
+    transform: none;
+  }
+}
+
+/* ── 侧边栏折叠态图标 tooltip ─── */
+.side-tip[data-tip]::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%) translateX(-4px);
+  background: rgb(15 23 42);
+  color: #fff;
+  font-size: 12px;
+  line-height: 1;
+  padding: 6px 10px;
+  border-radius: 8px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  z-index: 60;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+.dark .side-tip[data-tip]::after {
+  background: rgb(30 41 59);
+  border: 1px solid rgb(255 255 255 / 0.1);
+}
+.side-tip[data-tip]:hover::after {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
 }

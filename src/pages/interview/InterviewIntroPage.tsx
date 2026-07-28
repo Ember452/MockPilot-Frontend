@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
-import { ArrowRight, Sparkles } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { FileText, Plane, Sparkles } from "lucide-react";
+import LaunchButton from "@/components/ui/LaunchButton";
 import { ROUTES } from "@/lib/constants";
 import InterviewIntroHighlights from "@/components/interview/intro/InterviewIntroHighlights";
 import InterviewIntroStepsCard from "@/components/interview/intro/InterviewIntroStepsCard";
@@ -70,7 +69,7 @@ export default function InterviewIntroPage() {
               {introCopy.badge}
             </div>
             <div className="space-y-3">
-              <h1 className="bg-gradient-to-r from-blue-600 to-slate-900 dark:from-blue-400 dark:to-slate-200 bg-clip-text text-4xl font-semibold tracking-tight text-transparent">
+              <h1 className="bg-gradient-to-r from-brand-from to-brand-to bg-clip-text text-4xl font-semibold tracking-tight text-transparent">
                 {introCopy.title}
               </h1>
               <p className="text-lg text-slate-500 dark:text-slate-400">{introCopy.description}</p>
@@ -78,30 +77,24 @@ export default function InterviewIntroPage() {
 
             <InterviewIntroHighlights highlights={introCopy.highlights} />
 
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap items-center gap-4">
               {latestActiveSession ? (
-                <Button asChild className="rounded-full">
-                  <Link
-                    to={`${ROUTES.interviewRoom}/${encodeURIComponent(latestActiveSession.sessionId)}`}
-                  >
-                    {introCopy.continueButton}
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </Link>
-                </Button>
+                <LaunchButton
+                  label={introCopy.continueButton}
+                  to={`${ROUTES.interviewRoom}/${encodeURIComponent(latestActiveSession.sessionId)}`}
+                  icon={<Plane className="h-5 w-5" />}
+                />
               ) : null}
-              <Button
-                asChild
-                className="rounded-full"
-                variant={latestActiveSession ? "outline" : "default"}
-              >
-                <Link to={ROUTES.interviewRoom}>
-                  {introCopy.startButton}
-                  <ArrowRight className="ml-2 h-4 w-4" />
-                </Link>
-              </Button>
-              <Button asChild variant="outline" className="rounded-full">
-                <Link to={ROUTES.interviewReport}>{introCopy.reportButton}</Link>
-              </Button>
+              <LaunchButton
+                label={introCopy.startButton}
+                to={ROUTES.interviewRoom}
+                icon={<Plane className="h-5 w-5" />}
+              />
+              <LaunchButton
+                label={introCopy.reportButton}
+                to={ROUTES.interviewReport}
+                icon={<FileText className="h-5 w-5" />}
+              />
             </div>
           </div>
 

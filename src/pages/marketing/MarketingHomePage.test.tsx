@@ -2,13 +2,22 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { Provider } from "react-redux";
 import { configureStore } from "@reduxjs/toolkit";
 import type { ReactNode } from "react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeEach, afterEach, describe, expect, it, vi } from "vitest";
 import MarketingHomePage from "@/pages/marketing/MarketingHomePage";
 import { ROUTES } from "@/lib/constants";
 import chatReducer from "@/store/slices/chatSlice";
 import userReducer from "@/store/slices/userSlice";
 
 const navigateMock = vi.fn();
+
+// jsdom 无 IntersectionObserver，ScrollReveal(framer-motion useInView) 需要 stub
+class IntersectionObserverMock {
+  observe = vi.fn();
+  unobserve = vi.fn();
+  disconnect = vi.fn();
+  takeRecords = () => [];
+}
+vi.stubGlobal("IntersectionObserver", IntersectionObserverMock);
 
 vi.mock("react-router-dom", async () => {
   const actual =
@@ -66,12 +75,19 @@ const renderPage = (isAuthenticated: boolean) => {
 describe("MarketingHomePage", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    // LaunchButton 起飞动画结束后才触发跳转，需推进定时器
+    vi.useFakeTimers();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
   });
 
   it("navigates to interview intro for authenticated users", () => {
     renderPage(true);
 
     fireEvent.click(screen.getAllByRole("button", { name: "立即体验" })[0]);
+    vi.advanceTimersByTime(1000);
 
     expect(navigateMock).toHaveBeenCalledWith(ROUTES.interviewIntro);
   });
@@ -80,6 +96,7 @@ describe("MarketingHomePage", () => {
     renderPage(false);
 
     fireEvent.click(screen.getAllByRole("button", { name: "立即体验" })[0]);
+    vi.advanceTimersByTime(1000);
 
     expect(navigateMock).toHaveBeenCalledWith(ROUTES.auth, {
       state: {

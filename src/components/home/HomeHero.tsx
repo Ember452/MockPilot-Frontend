@@ -15,7 +15,7 @@ export default function HomeHero() {
   return (
     <div className="flex flex-col items-start gap-2 mb-2 w-full px-2">
       <div className="flex items-center gap-2">
-        <span className="text-4xl font-semibold text-transparent bg-clip-text bg-gradient-to-r from-slate-900 to-slate-700">
+        <span className="text-4xl font-semibold text-transparent bg-clip-text bg-gradient-to-r from-brand-from to-brand-to">
           {greeting}, {currentUser?.username || "用户"}
         </span>
       </div>
