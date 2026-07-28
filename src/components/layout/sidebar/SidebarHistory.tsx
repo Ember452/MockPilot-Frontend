@@ -1,6 +1,6 @@
 import { useState, useCallback, useMemo } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { SlidersHorizontal, Trash2 } from "lucide-react";
+import { History, SlidersHorizontal, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { ROUTES } from "@/lib/constants";
@@ -12,13 +12,15 @@ import SidebarInterviewList from "@/components/layout/sidebar/SidebarInterviewLi
 import SidebarSessionList from "@/components/layout/sidebar/SidebarSessionList";
 import { ConfirmDialog } from "@/components/layout/sidebar/ConfirmDialog";
 import { useSidebarHistoryController } from "@/hooks/layout/useSidebarHistoryController";
+import { buildKnowledgeSessionPath } from "@/hooks/knowledge/useKnowledgeWorkspaceController";
 
 type SidebarHistoryProps = {
   isCollapsed?: boolean;
   searchQuery?: string;
+  onToggleCollapse?: () => void;
 };
 
-export default function SidebarHistory({ isCollapsed, searchQuery = "" }: SidebarHistoryProps) {
+export default function SidebarHistory({ isCollapsed, searchQuery = "", onToggleCollapse }: SidebarHistoryProps) {
   const navigate = useNavigate();
   const location = useLocation();
   const {
@@ -86,6 +88,21 @@ export default function SidebarHistory({ isCollapsed, searchQuery = "" }: Sideba
     setShowClearConfirm(true);
   }, []);
 
+  // RAG 会话归位到对应知识库工作区，普通会话维持原路径
+  const handleOpenSession = useCallback(
+    (sessionId: string) => {
+      const conversation = conversations.find(
+        (c) => c.sessionId === sessionId,
+      );
+      if (conversation?.chatMode === "rag" && conversation.kbId != null) {
+        navigate(buildKnowledgeSessionPath(conversation.kbId, sessionId));
+        return;
+      }
+      navigate(`${ROUTES.chat}/${sessionId}`);
+    },
+    [conversations, navigate],
+  );
+
   const handleConfirmClear = useCallback(() => {
     if (view === "sessions") {
       clearConversations();
@@ -96,7 +113,20 @@ export default function SidebarHistory({ isCollapsed, searchQuery = "" }: Sideba
   }, [view, clearConversations, clearInterviews]);
 
   if (isCollapsed) {
-    return null;
+    return (
+      <div className="px-3 py-2">
+        <Button
+          variant="ghost"
+          className="side-tip h-9 w-full justify-center rounded-full text-slate-500 transition-all duration-200 hover:bg-brand-from/10 hover:text-brand-to dark:text-slate-400 dark:hover:bg-brand-from/15 dark:hover:text-brand-from"
+          data-tip="历史记录"
+          onClick={onToggleCollapse}
+          type="button"
+          aria-label="历史记录"
+        >
+          <History className="h-4 w-4" />
+        </Button>
+      </div>
+    );
   }
 
   const hasItems = view === "sessions" ? filteredConversations.length > 0 : filteredInterviewRecords.length > 0;
@@ -149,9 +179,7 @@ export default function SidebarHistory({ isCollapsed, searchQuery = "" }: Sideba
               activePathname={location.pathname}
               hasNextPage={hasNextPage}
               isFetchingNextPage={isFetchingNextPage}
-              onOpenSession={(sessionId) =>
-                navigate(`${ROUTES.chat}/${sessionId}`)
-              }
+              onOpenSession={handleOpenSession}
               onDeleteSession={handleDeleteClick}
             />
           ) : (

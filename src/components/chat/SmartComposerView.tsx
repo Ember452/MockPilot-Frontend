@@ -1,7 +1,8 @@
-import { Mic, Plus } from "lucide-react";
+import { Mic, Plus, Send } from "lucide-react";
 import { useTextareaAutosize } from "@/hooks/useTextareaAutosize";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import LaunchButton from "@/components/ui/LaunchButton";
 import { Textarea } from "@/components/ui/textarea";
 
 export type SmartComposerViewProps = {
@@ -38,10 +39,9 @@ export default function SmartComposerView({
   return (
     <div
       className={cn(
-        "relative flex flex-col gap-2 rounded-3xl border border-slate-200 bg-white shadow-sm transition-all hover:shadow-md focus-within:border-slate-300",
-        "dark:bg-white/5 dark:border-white/10 dark:focus-within:border-white/20",
+        "composer-shell relative flex flex-col gap-2 rounded-3xl",
         className,
-        isRecording && "border-slate-400",
+        isRecording && "!border-slate-400 dark:!border-slate-500",
       )}
     >
       <div className="flex w-full items-center px-4 pb-2 pt-4">
@@ -82,22 +82,34 @@ export default function SmartComposerView({
         <div className="flex items-center gap-2">
           {actions}
           {showVoiceButton && (
-            <Button
-              variant={isRecording ? "destructive" : "ghost"}
-              size="icon"
-              className={cn(
-                "h-9 w-9 rounded-full transition-all",
-                isRecording
-                  ? "animate-pulse bg-red-500 text-white hover:bg-red-600"
-                  : "text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-white/10",
+            <span className="relative inline-flex">
+              {isRecording && (
+                <span className="absolute inset-0 rounded-full bg-red-500/40 sketchpad-recording-ping" />
               )}
-              onClick={onMicClick}
-              type="button"
-              disabled={disabled}
-            >
-              <Mic className="h-5 w-5" />
-            </Button>
+              <Button
+                variant={isRecording ? "destructive" : "ghost"}
+                size="icon"
+                className={cn(
+                  "h-9 w-9 rounded-full transition-all relative",
+                  isRecording
+                    ? "bg-red-500 text-white hover:bg-red-600 sketchpad-mic-active shadow-[0_0_12px_rgba(239,68,68,0.5)]"
+                    : "text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-white/10",
+                )}
+                onClick={onMicClick}
+                type="button"
+                disabled={disabled}
+              >
+                <Mic className="h-5 w-5" />
+              </Button>
+            </span>
           )}
+          <LaunchButton
+            size="sm"
+            label="发送"
+            onClick={() => onSend?.()}
+            disabled={disabled || isRecording || !value.trim()}
+            icon={<Send className="h-4 w-4" />}
+          />
         </div>
       </div>
     </div>

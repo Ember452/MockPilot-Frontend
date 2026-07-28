@@ -81,7 +81,7 @@ export default function InterviewReportDetailPage() {
         </Card>
 
         {!reportSessionId ? (
-          <Card className="border-amber-100 bg-amber-50 p-5 text-amber-700">
+          <Card className="border-amber-100 bg-amber-50 p-5 text-amber-700 dark:border-amber-500/30 dark:bg-amber-900/20 dark:text-amber-400">
             未获取到会话 ID，请从面试报告页进入详情页。
           </Card>
         ) : null}

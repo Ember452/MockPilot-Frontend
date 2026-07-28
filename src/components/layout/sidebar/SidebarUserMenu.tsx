@@ -37,7 +37,7 @@ export default function SidebarUserMenu({
           )}
         >
           <Avatar className="h-8 w-8 border border-slate-200 dark:border-white/10">
-            <AvatarImage src={avatar || undefined} />
+            <AvatarImage src={avatar || "/default-avatar.png"} />
             <AvatarFallback className="bg-indigo-600 text-white text-xs font-medium">
               {userInitials}
             </AvatarFallback>
@@ -64,7 +64,7 @@ export default function SidebarUserMenu({
         <div className="flex flex-col gap-1">
           <div className="flex items-center gap-3 p-2 rounded-md bg-slate-50 dark:bg-white/5 mb-1">
             <Avatar className="h-10 w-10 border border-slate-200 dark:border-white/10">
-              <AvatarImage src={avatar || undefined} />
+              <AvatarImage src={avatar || "/default-avatar.png"} />
               <AvatarFallback className="bg-indigo-600 text-white font-medium">
                 {userInitials}
               </AvatarFallback>

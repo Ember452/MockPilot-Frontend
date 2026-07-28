@@ -44,7 +44,7 @@ export default function ChatReasoningPanel({
               <div className="pt-2">
                 {reasoning}
                 {isStreaming && !hasContent ? (
-                  <span className="inline-block w-1.5 h-3 bg-slate-400 dark:bg-slate-500 ml-1 animate-pulse align-middle" />
+                  <span className="inline-block w-1.5 h-3 rounded-[1px] bg-primary/70 ml-1 animate-pulse align-middle" />
                 ) : null}
               </div>
             </div>

@@ -39,7 +39,7 @@ export default function InterviewReportPage() {
         </motion.div>
 
         {!reportSessionId && (
-          <Card className="p-4 border-amber-100 bg-amber-50 text-amber-700 text-sm">
+          <Card className="p-4 border-amber-100 bg-amber-50 text-amber-700 dark:border-amber-500/30 dark:bg-amber-900/20 dark:text-amber-400 text-sm">
             未获取到会话 ID，当前显示为空报告。请从面试流程结束后进入本页。
           </Card>
         )}

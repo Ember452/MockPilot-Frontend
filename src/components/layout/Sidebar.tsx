@@ -31,11 +31,11 @@ export default function Sidebar({
         isCollapsed={isCollapsed}
         onToggleCollapse={onToggleCollapse}
       />
-      <SidebarSearch isCollapsed={isCollapsed} value={searchQuery} onChange={setSearchQuery} />
+      <SidebarSearch isCollapsed={isCollapsed} value={searchQuery} onChange={setSearchQuery} onToggleCollapse={onToggleCollapse} />
       <SidebarNav isCollapsed={isCollapsed} />
-      <SidebarHistory isCollapsed={isCollapsed} searchQuery={searchQuery} />
+      <SidebarHistory isCollapsed={isCollapsed} searchQuery={searchQuery} onToggleCollapse={onToggleCollapse} />
       <div className="mt-auto">
-        <SidebarFooter isCollapsed={isCollapsed} />
+        <SidebarFooter isCollapsed={isCollapsed} onToggleCollapse={onToggleCollapse} />
       </div>
     </div>
   );

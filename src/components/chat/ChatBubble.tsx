@@ -13,6 +13,7 @@ import ChatProgressBubble from "@/components/chat/ChatProgressBubble";
 import { Button } from "@/components/ui/button";
 import { Loader2, Pause, Play, Quote, X } from "lucide-react";
 import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 
 type ChatBubbleProps = {
   role: ChatRole;
@@ -27,7 +28,7 @@ type ChatBubbleProps = {
   onTtsToggle?: () => void;
   progressSteps?: string[];
   activeProgressStep?: number;
-  citations?: Array<{ fileName: string; snippet: string }>;
+  citations?: Array<{ fileName: string; snippet: string; score?: number }>;
 };
 
 export default function ChatBubble({
@@ -97,7 +98,7 @@ export default function ChatBubble({
                       : "播放题目播报"
                   }
                   className={cn(
-                    "absolute left-full top-3 ml-3 h-9 w-9 rounded-full border-slate-200 dark:border-white/10 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-400 shadow-sm transition-all",
+                    "absolute left-full top-3 ml-3 h-9 w-9 rounded-full border-slate-200 dark:border-white/10 bg-white dark:bg-secondary text-slate-600 dark:text-slate-400 shadow-sm transition-all",
                     "pointer-events-none translate-x-1 opacity-0 group-hover:pointer-events-auto group-hover:translate-x-0 group-hover:opacity-100",
                     (isTtsPlaying || isTtsLoading) &&
                       "pointer-events-auto translate-x-0 opacity-100",
@@ -149,13 +150,20 @@ export default function ChatBubble({
           <div className="relative ml-4">
             <button
               onClick={() => setShowCitationPopup(!showCitationPopup)}
-              className="flex items-center gap-1 text-xs text-indigo-500 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300 transition-colors"
+              className="flex items-center gap-1 text-xs text-primary hover:text-primary/80 transition-colors"
             >
               <Quote className="w-3 h-3" />
               参考 {citations.length} 个来源
             </button>
-            {showCitationPopup && (
-              <div className="absolute top-full mt-2 z-50 w-96 max-h-64 overflow-y-auto rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 shadow-xl">
+            <AnimatePresence>
+              {showCitationPopup && (
+                <motion.div
+                  initial={{ opacity: 0, y: -6, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -6, scale: 0.98 }}
+                  transition={{ duration: 0.16, ease: "easeOut" }}
+                  className="absolute top-full mt-2 z-50 w-[min(24rem,80vw)] max-h-64 overflow-y-auto rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-card shadow-xl"
+                >
                 <div className="flex items-center justify-between p-3 border-b">
                   <span className="text-sm font-medium text-slate-700 dark:text-slate-300">
                     参考来源
@@ -173,8 +181,15 @@ export default function ChatBubble({
                       key={idx}
                       className="rounded-md bg-slate-50 dark:bg-white/5 p-2 border border-slate-100 dark:border-white/10"
                     >
-                      <div className="text-xs font-medium text-indigo-600 dark:text-indigo-400 mb-1">
-                        [{idx + 1}] {citation.fileName}
+                      <div className="flex items-center justify-between gap-2 mb-1">
+                        <div className="text-xs font-medium text-primary truncate">
+                          [{idx + 1}] {citation.fileName}
+                        </div>
+                        {typeof citation.score === "number" && (
+                          <span className="shrink-0 text-[10px] text-slate-400 dark:text-slate-500">
+                            相关度 {Math.round(citation.score * 100)}%
+                          </span>
+                        )}
                       </div>
                       <div className="text-xs text-slate-500 dark:text-slate-400 line-clamp-3">
                         {citation.snippet}
@@ -182,8 +197,9 @@ export default function ChatBubble({
                     </div>
                   ))}
                 </div>
-              </div>
-            )}
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
         )}
       </div>

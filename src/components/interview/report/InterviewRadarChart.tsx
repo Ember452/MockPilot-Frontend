@@ -141,7 +141,7 @@ export default function InterviewRadarChart({
       <AnimatePresence>
         {hovered ? (
           <motion.div
-            className="absolute -translate-x-1/2 -translate-y-full rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-800 px-3 py-1 text-xs text-slate-600 dark:text-slate-400 shadow-sm"
+            className="absolute -translate-x-1/2 -translate-y-full rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-secondary px-3 py-1 text-xs text-slate-600 dark:text-slate-400 shadow-sm"
             style={{ left: hovered.x, top: hovered.y - 10 }}
             initial={{ opacity: 0, y: 6, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}

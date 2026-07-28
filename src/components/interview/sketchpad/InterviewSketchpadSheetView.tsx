@@ -97,7 +97,7 @@ export function InterviewSketchpadSheetView({
           }
         }}
       >
-        <div className="flex h-full flex-col bg-slate-50 dark:bg-slate-900">
+        <div className="flex h-full flex-col bg-slate-50 dark:bg-card">
           <SheetHeader className="border-b border-slate-200 dark:border-white/10 px-6 py-5 text-left">
             <SheetTitle className="flex items-center gap-2 text-lg">
               <NotebookPen className="h-4 w-4" />
