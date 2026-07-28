@@ -2,6 +2,7 @@ import { type PropsWithChildren } from "react";
 import { Provider } from "react-redux";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { store } from "../store";
+import { Toaster } from "@/components/ui/toaster";
 
 export const createQueryClient = () =>
   new QueryClient({
@@ -18,7 +19,10 @@ const queryClient = createQueryClient();
 export function AppProviders({ children }: PropsWithChildren) {
   return (
     <Provider store={store}>
-      <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+      <QueryClientProvider client={queryClient}>
+        {children}
+        <Toaster />
+      </QueryClientProvider>
     </Provider>
   );
 }

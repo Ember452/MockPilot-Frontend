@@ -4,6 +4,7 @@ import { ROUTES } from "@/lib/constants";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { clearError, loginUser } from "@/store/slices/userSlice";
 import { authService } from "@/services/authService";
+import { toast } from "@/hooks/use-toast";
 
 export type AuthMode = "login" | "register";
 
@@ -120,7 +121,7 @@ export function useAuthPageController() {
       });
       setMode("login");
       setLocalError("");
-      alert("注册成功，请登录");
+      toast({ variant: "success", title: "注册成功", description: "请使用新账号登录" });
     } catch (submitError: unknown) {
       const message =
         submitError instanceof Error ? submitError.message : "注册失败";
