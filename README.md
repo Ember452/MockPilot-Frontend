@@ -98,7 +98,7 @@ src/
 └── types/          # 业务领域类型定义
 ```
 
-## 快速开始
+## 快速开始（本地开发）
 
 环境要求：Node.js >= 20、npm >= 10。
 
@@ -115,6 +115,35 @@ npm run build
 # 预览构建产物
 npm run preview
 ```
+
+开发模式下 `/api` 请求由 Vite 代理转发到后端（默认 `http://localhost:8002`，可在 `.env.development` 的 `VITE_API_TARGET` 中修改），需先启动后端服务或后端 Docker 容器。
+
+## Docker 部署（推荐，Ubuntu 一键全栈）
+
+本仓库**无需单独部署**——全栈部署统一由后端仓库 [MockPilot-mian](https://github.com/Ember452/MockPilot-mian) 的 `docker-compose.yml` 编排，前端会自动以本仓库为 Docker 构建上下文远程构建（Vite 构建 + Nginx 托管并反代 `/api`）。
+
+在装有 Docker 的 Ubuntu 服务器上只需：
+
+```bash
+# 1. Elasticsearch 内核参数（一次性）
+sudo sysctl -w vm.max_map_count=262144
+
+# 2. 克隆后端仓库（即部署入口，无需克隆本仓库）
+git clone https://github.com/Ember452/MockPilot-mian.git
+cd MockPilot-mian
+
+# 3. 配置密钥（DashScope 1 项 + 讯飞 4 项，可选 BYOK_ENCRYPT_KEY）
+cp .env.example .env && nano .env
+
+# 4. 一键启动（首次 5～15 分钟）
+./start.sh
+```
+
+启动后访问 `http://<服务器IP>` 即可使用全部功能（模拟面试、RAG 知识库、AI 对话、实时语音、自定义模型）。
+
+完整的 Ubuntu 部署步骤（Docker 安装、密钥获取、验证、FAQ）请参阅后端仓库 README 的「**Docker 一键部署**」章节。
+
+> 本地迭代前端时，可在后端仓库 `.env` 中将 `FRONTEND_BUILD_CONTEXT` 改为本地前端目录（如 `../MockPilot-Frontend/AI-Meeting-Frontend-main`），再 `docker compose up -d --build frontend` 即可用本地代码构建。
 
 ## 测试与代码规范
 
