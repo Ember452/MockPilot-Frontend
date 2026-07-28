@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
+  BarChart3,
   BookOpen,
   FileText,
   Layers,
@@ -23,6 +24,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { toast } from "@/hooks/use-toast";
 import { useKnowledgeBases } from "@/hooks/knowledge/useKnowledgeBases";
 import { buildKnowledgeWorkspacePath } from "@/hooks/knowledge/useKnowledgeWorkspaceController";
+import { ROUTES } from "@/lib/constants";
 import type { KnowledgeBase } from "@/types/knowledge";
 
 const formatDate = (value: string) => {
@@ -97,13 +99,23 @@ export default function KnowledgeListPage() {
               上传文档构建专属知识库，在工作区中开启基于知识库的对话
             </p>
           </div>
-          <Button
-            className="btn-glass btn-glass--brand gap-1.5 rounded-full px-5"
-            onClick={() => setCreateOpen(true)}
-          >
-            <Plus className="w-4 h-4" />
-            新建知识库
-          </Button>
+          <div className="flex items-center gap-2">
+            <Button
+              variant="outline"
+              className="gap-1.5 rounded-full px-4"
+              onClick={() => navigate(ROUTES.knowledgeDashboard)}
+            >
+              <BarChart3 className="w-4 h-4" />
+              观测看板
+            </Button>
+            <Button
+              className="btn-glass btn-glass--brand gap-1.5 rounded-full px-5"
+              onClick={() => setCreateOpen(true)}
+            >
+              <Plus className="w-4 h-4" />
+              新建知识库
+            </Button>
+          </div>
         </div>
 
         {isLoading ? (

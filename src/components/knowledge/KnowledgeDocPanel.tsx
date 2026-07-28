@@ -1,13 +1,15 @@
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   FileText,
+  Hammer,
   Loader2,
   RefreshCw,
   Trash2,
   Upload,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ConfirmDialog } from "@/components/layout/sidebar/ConfirmDialog";
 import { knowledgeService } from "@/services/knowledgeService";
 import { KNOWLEDGE_BASES_QUERY_KEY } from "@/hooks/knowledge/useKnowledgeBases";
 import { DOC_STATUS, getDocStatusLabel } from "@/types/knowledge";
@@ -19,6 +21,9 @@ import { Skeleton } from "@/components/ui/skeleton";
 const ACCEPT_FILE_TYPES = ".txt,.md,.pdf,.doc,.docx";
 
 const getDocumentsQueryKey = (kbId: number) => ["kb-documents", kbId] as const;
+
+const getRebuildStatusQueryKey = (kbId: number) =>
+  ["kb-rebuild-status", kbId] as const;
 
 const statusBadgeClass = (status: number) => {
   if (status === DOC_STATUS.processing) {
@@ -47,6 +52,8 @@ export function KnowledgeDocPanel({ kbId }: KnowledgeDocPanelProps) {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [uploading, setUploading] = useState(false);
   const [deletingDocId, setDeletingDocId] = useState<string | null>(null);
+  const [rebuildConfirmOpen, setRebuildConfirmOpen] = useState(false);
+  const [rebuildStarting, setRebuildStarting] = useState(false);
 
   const {
     data: documents = [],
@@ -66,11 +73,56 @@ export function KnowledgeDocPanel({ kbId }: KnowledgeDocPanelProps) {
         : false,
   });
 
+  const { data: rebuildStatus } = useQuery({
+    queryKey: getRebuildStatusQueryKey(kbId),
+    queryFn: async () => knowledgeService.getRebuildStatus(kbId),
+    enabled: isAuthenticated && Number.isFinite(kbId),
+    // 重建进行中时轮询进度
+    refetchInterval: (query) => (query.state.data?.rebuilding ? 2000 : false),
+  });
+  const rebuilding = rebuildStatus?.rebuilding ?? false;
+  const rebuildProgress = rebuildStatus?.progress ?? null;
+
   const invalidateAll = useCallback(async () => {
     await Promise.all([
       queryClient.invalidateQueries({ queryKey: getDocumentsQueryKey(kbId) }),
       queryClient.invalidateQueries({ queryKey: KNOWLEDGE_BASES_QUERY_KEY }),
     ]);
+  }, [kbId, queryClient]);
+
+  // 重建结束后刷新文档列表（状态/分块数可能变化）
+  const prevRebuildingRef = useRef(false);
+  useEffect(() => {
+    if (prevRebuildingRef.current && !rebuilding) {
+      void invalidateAll();
+      toast({ variant: "success", title: "索引重建完成" });
+    }
+    prevRebuildingRef.current = rebuilding;
+  }, [rebuilding, invalidateAll]);
+
+  const handleRebuild = useCallback(async () => {
+    setRebuildStarting(true);
+    try {
+      await knowledgeService.rebuildIndex(kbId);
+      setRebuildConfirmOpen(false);
+      await queryClient.invalidateQueries({
+        queryKey: getRebuildStatusQueryKey(kbId),
+      });
+      toast({
+        variant: "success",
+        title: "重建已启动",
+        description: "重建期间知识库检索可能降级为通用对话",
+      });
+    } catch (error) {
+      console.error("Failed to start rebuild:", error);
+      toast({
+        variant: "destructive",
+        title: "重建启动失败",
+        description: error instanceof Error ? error.message : "请稍后重试",
+      });
+    } finally {
+      setRebuildStarting(false);
+    }
   }, [kbId, queryClient]);
 
   const handleUpload = useCallback(
@@ -138,9 +190,23 @@ export function KnowledgeDocPanel({ kbId }: KnowledgeDocPanelProps) {
           <Button
             variant="ghost"
             size="icon"
+            className="h-7 w-7 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300"
+            onClick={() => setRebuildConfirmOpen(true)}
+            disabled={rebuilding || rebuildStarting}
+            title="重建索引"
+          >
+            {rebuilding ? (
+              <Loader2 className="w-3.5 h-3.5 animate-spin" />
+            ) : (
+              <Hammer className="w-3.5 h-3.5" />
+            )}
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon"
             className="h-7 w-7 text-primary hover:text-primary/80"
             onClick={() => fileInputRef.current?.click()}
-            disabled={uploading}
+            disabled={uploading || rebuilding}
             title="上传文档"
           >
             {uploading ? (
@@ -164,6 +230,24 @@ export function KnowledgeDocPanel({ kbId }: KnowledgeDocPanelProps) {
           />
         </div>
       </div>
+
+      {rebuilding && (
+        <div className="px-4 py-2 border-b dark:border-white/10 bg-amber-50/60 dark:bg-amber-900/20">
+          <div className="flex items-center gap-2 text-[11px] text-amber-700 dark:text-amber-400">
+            <Loader2 className="w-3 h-3 animate-spin shrink-0" />
+            <span>
+              索引重建中
+              {rebuildProgress
+                ? ` ${rebuildProgress.done + rebuildProgress.skipped}/${rebuildProgress.total}` +
+                  (rebuildProgress.skipped > 0
+                    ? `（跳过 ${rebuildProgress.skipped}）`
+                    : "")
+                : "…"}
+              ，期间暂停上传/删除
+            </span>
+          </div>
+        </div>
+      )}
 
       <div className="flex-1 overflow-y-auto p-3 space-y-2">
         {isLoading ? (
@@ -226,7 +310,7 @@ export function KnowledgeDocPanel({ kbId }: KnowledgeDocPanelProps) {
                     size="icon"
                     className="h-6 w-6 text-slate-300 hover:text-red-500 dark:text-slate-600 dark:hover:text-red-400"
                     onClick={() => void handleDelete(doc.docId)}
-                    disabled={deletingDocId === doc.docId}
+                    disabled={deletingDocId === doc.docId || rebuilding}
                     title="删除文档"
                   >
                     {deletingDocId === doc.docId ? (
@@ -241,6 +325,17 @@ export function KnowledgeDocPanel({ kbId }: KnowledgeDocPanelProps) {
           ))
         )}
       </div>
+
+      <ConfirmDialog
+        open={rebuildConfirmOpen}
+        onOpenChange={setRebuildConfirmOpen}
+        title="重建索引"
+        description="将删除并重新生成该知识库的全部向量索引，重建期间检索可能降级为通用对话，且无法上传/删除文档。早期未留存原始文件的文档将被标记为失败。确定继续？"
+        confirmLabel="开始重建"
+        onConfirm={() => void handleRebuild()}
+        loading={rebuildStarting}
+        destructive={false}
+      />
     </div>
   );
 }

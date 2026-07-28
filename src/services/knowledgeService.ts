@@ -1,5 +1,5 @@
 import service, { assertRequestAuthorized, buildApiUrl } from "@/lib/request";
-import type { KnowledgeBase, KnowledgeDocument } from "@/types/knowledge";
+import type { KnowledgeBase, KnowledgeDocument, RebuildStatus } from "@/types/knowledge";
 import { fetchEventSource } from "@microsoft/fetch-event-source";
 import type { StreamCallbacks } from "@/types/ai";
 
@@ -60,6 +60,20 @@ export const knowledgeService = {
   deleteDocument: (kbId: number, docId: string) => {
     return service.delete<void>(
       `/xunzhi/v1/knowledge-bases/${kbId}/documents/${docId}`,
+    );
+  },
+
+  rebuildIndex: (kbId: number, force = false) => {
+    return service.post<void>(
+      `/xunzhi/v1/knowledge-bases/${kbId}/rebuild`,
+      null,
+      { params: { force } },
+    );
+  },
+
+  getRebuildStatus: (kbId: number) => {
+    return service.get<RebuildStatus>(
+      `/xunzhi/v1/knowledge-bases/${kbId}/rebuild-status`,
     );
   },
 
