@@ -130,6 +130,22 @@ export interface GetAiPropertiesParams {
   isEnabled?: number;
 }
 
+// 功能级默认模型绑定（user_model_preference）
+export type ModelFeatureCode = "chat" | "kb_chat" | "review";
+
+export interface UserModelPreference {
+  featureCode: ModelFeatureCode;
+  aiId: number;
+  /** 绑定模型名称，模型已删除/不可用时为 null */
+  aiName?: string | null;
+}
+
+export interface SaveModelPreferenceParams {
+  featureCode: ModelFeatureCode;
+  /** 传 null 表示清除绑定，恢复平台默认 */
+  aiId?: number | null;
+}
+
 // 创建/编辑/测试连接 用户自有模型（BYOK）参数
 export interface AiPropertySaveParams {
   id?: number;

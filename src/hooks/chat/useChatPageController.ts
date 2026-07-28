@@ -23,7 +23,10 @@ export function useChatPageController() {
       routeSessionId,
       navigateToSession,
     });
-  const { selectedModel, setSelectedModel, models } = useModelList(initialModel);
+  const { selectedModel, setSelectedModel, models } = useModelList(
+    initialModel,
+    "chat",
+  );
   const { isHistoryLoading } = useChatHistoryLoader({
     routeSessionId,
     hasPendingInitialQuery,

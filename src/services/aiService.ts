@@ -11,7 +11,9 @@ import type {
   GetAiPropertiesParams,
   GetConversationsParams,
   GetHistoryMessagesPageParams,
+  SaveModelPreferenceParams,
   StreamCallbacks,
+  UserModelPreference,
 } from "@/types/ai";
 import { fetchEventSource } from "@microsoft/fetch-event-source";
 
@@ -166,6 +168,16 @@ export const aiService = {
 
   testAiPropertyConnection: (data: AiPropertySaveParams) => {
     return service.post<string>("/xunzhi/v1/ai-properties/test", data);
+  },
+
+  getModelPreferences: () => {
+    return service.get<UserModelPreference[]>(
+      "/xunzhi/v1/user-model-preferences",
+    );
+  },
+
+  saveModelPreference: (data: SaveModelPreferenceParams) => {
+    return service.put<void>("/xunzhi/v1/user-model-preferences", data);
   },
 
   getConversations: (params?: GetConversationsParams) => {

@@ -7,6 +7,7 @@ import {
   PlugZap,
   Plus,
   Power,
+  SlidersHorizontal,
   Trash2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -21,7 +22,16 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { aiService } from "@/services/aiService";
-import type { AiProperty, AiPropertySaveParams } from "@/types/ai";
+import {
+  MODEL_PREFERENCES_QUERY_PREFIX,
+  useModelPreferencesQuery,
+} from "@/hooks/useModelPreferencesQuery";
+import type {
+  AiProperty,
+  AiPropertySaveParams,
+  ModelFeatureCode,
+  SaveModelPreferenceParams,
+} from "@/types/ai";
 import { cn } from "@/lib/utils";
 
 const MODEL_SETTINGS_QUERY_KEY = ["model-settings"] as const;
@@ -35,6 +45,17 @@ const AI_TYPE_OPTIONS = [
   { value: "deepseek", label: "DeepSeek" },
   { value: "other", label: "其他" },
 ] as const;
+
+// 功能级默认模型绑定的三个功能
+const FEATURE_ROWS: {
+  code: ModelFeatureCode;
+  label: string;
+  description: string;
+}[] = [
+  { code: "chat", label: "AI 对话", description: "普通聊天默认使用的模型" },
+  { code: "kb_chat", label: "知识库对话", description: "知识库问答默认使用的模型" },
+  { code: "review", label: "复习生成", description: "面试后提取弱项复习清单的模型" },
+];
 
 type FormState = {
   id?: number;
@@ -100,6 +121,16 @@ export default function ModelSettingsPage() {
   const [deleteError, setDeleteError] = useState("");
   const [togglingId, setTogglingId] = useState<number | null>(null);
   const [listError, setListError] = useState("");
+  const [preferenceError, setPreferenceError] = useState("");
+  const [savingFeature, setSavingFeature] = useState<ModelFeatureCode | null>(
+    null,
+  );
+
+  const { preferences } = useModelPreferencesQuery();
+  const enabledModels = useMemo(
+    () => models.filter((model) => model.isEnabled === 1),
+    [models],
+  );
 
   const isEditing = form.id !== undefined;
 
@@ -141,6 +172,30 @@ export default function ModelSettingsPage() {
       setTestResult({ ok: true, message: message || "连接成功" }),
     onError: (error) => setTestResult({ ok: false, message: toErrorMessage(error) }),
   });
+
+  const preferenceMutation = useMutation({
+    mutationFn: (params: SaveModelPreferenceParams) =>
+      aiService.saveModelPreference(params),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
+        queryKey: MODEL_PREFERENCES_QUERY_PREFIX,
+      });
+    },
+    onError: (error) => setPreferenceError(toErrorMessage(error)),
+    onSettled: () => setSavingFeature(null),
+  });
+
+  const handlePreferenceChange = (
+    featureCode: ModelFeatureCode,
+    value: string,
+  ) => {
+    setPreferenceError("");
+    setSavingFeature(featureCode);
+    preferenceMutation.mutate({
+      featureCode,
+      aiId: value ? Number(value) : null,
+    });
+  };
 
   const openCreate = () => {
     setForm(EMPTY_FORM);
@@ -300,6 +355,57 @@ export default function ModelSettingsPage() {
     );
   };
 
+  const renderPreferenceRow = (feature: (typeof FEATURE_ROWS)[number]) => {
+    const bound = preferences.find(
+      (item) => item.featureCode === feature.code,
+    );
+    const boundInList = bound
+      ? enabledModels.some((model) => model.id === bound.aiId)
+      : false;
+    return (
+      <div
+        key={feature.code}
+        className="flex items-center gap-3 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 px-4 py-3"
+      >
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-violet-50 dark:bg-violet-900/30">
+          <SlidersHorizontal className="h-[18px] w-[18px] text-violet-500 dark:text-violet-400" />
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="text-sm font-medium text-slate-800 dark:text-slate-200">
+            {feature.label}
+          </p>
+          <p className="mt-0.5 truncate text-xs text-slate-400 dark:text-slate-500">
+            {feature.description}
+          </p>
+        </div>
+        <div className="flex shrink-0 items-center gap-2">
+          {savingFeature === feature.code && (
+            <Loader2 className="h-4 w-4 animate-spin text-slate-400" />
+          )}
+          <select
+            aria-label={`${feature.label}默认模型`}
+            value={bound ? String(bound.aiId) : ""}
+            disabled={savingFeature !== null}
+            onChange={(e) => handlePreferenceChange(feature.code, e.target.value)}
+            className="flex h-9 w-56 rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring dark:bg-card"
+          >
+            <option value="">平台默认</option>
+            {bound && !boundInList && (
+              <option value={String(bound.aiId)}>
+                {bound.aiName ?? "已失效模型"}（不可用，将回退平台默认）
+              </option>
+            )}
+            {enabledModels.map((model) => (
+              <option key={model.id} value={String(model.id)}>
+                {model.aiName}（{model.ownerUsername ? "我的" : "系统"}）
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+    );
+  };
+
   return (
     <div className="h-full overflow-y-auto">
       <div className="mx-auto max-w-5xl px-6 py-8">
@@ -333,6 +439,23 @@ export default function ModelSettingsPage() {
           </div>
         ) : (
           <div className="space-y-8">
+            <section>
+              <h2 className="mb-3 text-sm font-medium text-slate-500 dark:text-slate-400">
+                功能默认模型
+              </h2>
+              <p className="mb-3 text-xs text-slate-400 dark:text-slate-500">
+                为不同功能指定默认模型；未指定时使用平台默认模型，聊天中仍可随时手动切换
+              </p>
+              {preferenceError && (
+                <p className="mb-3 text-sm text-red-500 dark:text-red-400">
+                  {preferenceError}
+                </p>
+              )}
+              <div className="space-y-2">
+                {FEATURE_ROWS.map((feature) => renderPreferenceRow(feature))}
+              </div>
+            </section>
+
             <section>
               <h2 className="mb-3 text-sm font-medium text-slate-500 dark:text-slate-400">
                 我的模型

@@ -50,7 +50,10 @@ export function useKnowledgeWorkspaceController() {
       routeSessionId,
       navigateToSession,
     });
-  const { selectedModel, setSelectedModel, models } = useModelList(null);
+  const { selectedModel, setSelectedModel, models } = useModelList(
+    null,
+    "kb_chat",
+  );
   const { isHistoryLoading } = useChatHistoryLoader({
     routeSessionId,
     hasPendingInitialQuery: false,

@@ -1,9 +1,20 @@
 import { useState } from "react";
 import { useAiModelsQuery } from "@/hooks/useAiModelsQuery";
-import type { AiProperty } from "@/types/ai";
+import { useModelPreferencesQuery } from "@/hooks/useModelPreferencesQuery";
+import type { AiProperty, ModelFeatureCode } from "@/types/ai";
 
-export function useModelList(initialModel: AiProperty | null) {
+/**
+ * @param featureCode 可选功能编码；传入时用户绑定的功能默认模型参与默认选中。
+ * 选中优先级：用户手选 > 会话原模型（initialModel） > 功能绑定模型 > models[0]
+ */
+export function useModelList(
+  initialModel: AiProperty | null,
+  featureCode?: ModelFeatureCode,
+) {
   const { models } = useAiModelsQuery();
+  const { getPreferredAiId } = useModelPreferencesQuery({
+    enabled: featureCode !== undefined,
+  });
   const [selectedModelId, setSelectedModelId] = useState<number | null>(
     () => initialModel?.id ?? null,
   );
@@ -25,6 +36,14 @@ export function useModelList(initialModel: AiProperty | null) {
         (item) => item.id === initialModel.id,
       );
       if (matchedByInitial) return matchedByInitial;
+    }
+
+    const preferredAiId = featureCode ? getPreferredAiId(featureCode) : null;
+    if (preferredAiId !== null) {
+      const matchedByPreference = models.find(
+        (item) => item.id === preferredAiId,
+      );
+      if (matchedByPreference) return matchedByPreference;
     }
 
     return models[0];
